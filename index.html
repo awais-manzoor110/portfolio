@@ -18,13 +18,9 @@
 <header class="site-header" id="top">
   <nav class="nav container">
     <a href="#top" class="brand">
-      <span class="brand-mark">AM</span>
-      <span class="brand-text">awais<span class="dot">.</span>manzoor</span>
+      <span class="brand-mark"><img src="assets/awais-manzoor.jpg" alt="Rana Awais Manzoor"></span>
+      <span class="brand-text">Awais Manzoor</span>
     </a>
-    <span class="status-badge">
-      <span class="status-dot"></span>
-      <span>tests: 248 passed</span>
-    </span>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -70,13 +66,6 @@
         <span class="tag">Appium</span>
         <span class="tag">Claude Agentic QA</span>
       </div>
-      <div class="ci-strip" aria-hidden="true">
-        <span class="ci-item"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> build passing</span>
-        <span class="ci-sep">·</span>
-        <span class="ci-item">248/248 tests</span>
-        <span class="ci-sep">·</span>
-        <span class="ci-item">coverage 96%</span>
-      </div>
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">View my work</a>
         <button class="btn btn-ghost js-open-contact">Get in touch</button>
@@ -93,6 +82,9 @@
         </a>
         <a href="mailto:ranaawaismanzoor@gmail.com" class="social-chip" aria-label="Email">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+        </a>
+        <a href="https://wa.me/923000833097" target="_blank" rel="noopener" class="social-chip" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.47 14.38c-.29-.15-1.7-.84-1.97-.93-.26-.1-.46-.15-.65.15-.2.29-.75.93-.92 1.12-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.33-1.44-.86-.77-1.44-1.71-1.61-2-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.51-.08-.15-.65-1.58-.9-2.16-.24-.57-.48-.5-.65-.5-.17-.01-.36-.01-.56-.01-.2 0-.51.07-.78.37-.26.29-1.02 1-1.02 2.44s1.05 2.83 1.19 3.03c.15.2 2.06 3.15 5 4.42.7.3 1.24.48 1.67.61.7.22 1.34.19 1.84.12.56-.08 1.7-.7 1.94-1.37.24-.68.24-1.25.17-1.37-.07-.12-.26-.2-.55-.34z"/><path d="M12.02 2C6.5 2 2.02 6.48 2.02 12c0 1.85.5 3.58 1.36 5.07L2 22l5.08-1.33A9.94 9.94 0 0 0 12.02 22C17.54 22 22 17.52 22 12S17.54 2 12.02 2zm0 18.06c-1.62 0-3.13-.44-4.43-1.2l-.32-.19-3.02.79.8-2.94-.21-.32a8.03 8.03 0 0 1-1.24-4.2c0-4.44 3.6-8.04 8.04-8.04s7.98 3.6 7.98 8.04-3.56 8.06-7.6 8.06z"/></svg>
         </a>
       </div>
     </div>
@@ -112,22 +104,18 @@
   <section class="stats-section">
     <div class="container stats-grid">
       <div class="stat reveal">
-        <span class="stat-check">✓</span>
         <span class="stat-num" data-count="5.5" data-suffix="+">0</span>
         <span class="stat-label">Years in QA Automation</span>
       </div>
       <div class="stat reveal">
-        <span class="stat-check">✓</span>
         <span class="stat-num" data-count="90" data-suffix="%">0</span>
         <span class="stat-label">Max release-cycle time cut</span>
       </div>
       <div class="stat reveal">
-        <span class="stat-check">✓</span>
-        <span class="stat-num" data-count="83" data-suffix="%">0</span>
+        <span class="stat-num" data-count="100" data-suffix="%">0</span>
         <span class="stat-label">Upwork Job Success Score</span>
       </div>
       <div class="stat reveal">
-        <span class="stat-check">✓</span>
         <span class="stat-num" data-count="14" data-suffix="">0</span>
         <span class="stat-label">LinkedIn recommendations</span>
       </div>
@@ -244,7 +232,7 @@
   Mode:      local
   Language:  auto-detected (TypeScript)
 
-  ✓ scanned 214 test files
+  ✓ scanned 612 test files
   ✓ extracted locator strategy
   ✓ extracted fixture conventions
   ✓ 12 invariants wired to pre-write hook
@@ -273,10 +261,13 @@
           <p class="tc-org">Freelance / Self-Employed · Remote</p>
           <p class="tc-context">AI-driven echocardiography platform generating 100+ validated cardiac measurements from CNN models trained on 100,000+ images.</p>
           <ul>
-            <li>Designed a custom Claude-powered agentic authoring skill for Playwright, combining page-object templates and locator conventions to generate convention-compliant test code.</li>
+            <li>Designed a custom Claude-powered agentic authoring skill for Playwright, combining page-object templates, reusable locator conventions and spec templates to generate maintainable, convention-compliant test code.</li>
+            <li>Applied LLM tooling (Claude, ChatGPT, GitHub Copilot) for AI-assisted test case generation, test data generation, and faster triage/debugging of flaky tests.</li>
             <li>Cut release testing from 2 hours to 10 minutes within 2 months via scheduled, automated regression suites.</li>
+            <li>Led automation of web regression test cases using Playwright (TypeScript).</li>
+            <li>Led performance testing initiatives with K6, executed on demand from local test runners.</li>
             <li>Built and maintained GitHub Actions CI/CD workflows running the full Playwright suite on every release.</li>
-            <li>Led performance testing with K6 and API testing coverage; authored test plans per release.</li>
+            <li>Authored comprehensive test plans for each release, and tracked/reported defects via GitHub Issues for stakeholder visibility.</li>
           </ul>
         </div>
       </div>
@@ -291,9 +282,10 @@
           <p class="tc-org">Seamcor · Remote, UK</p>
           <p class="tc-context">Autonomous .NET business information system, web and mobile.</p>
           <ul>
-            <li>Directed the end-to-end automation framework: Playwright (JavaScript) for web, Appium (Python) for mobile.</li>
+            <li>Directed the end-to-end automation framework: Playwright (JavaScript) for web, Appium (Python) for mobile, with mobile suites executed locally against real/emulated devices.</li>
             <li>Automated API suites with Playwright and Postman; built Azure DevOps pipelines for web + API regression on every build.</li>
             <li>Ran API load testing with JMeter and validated Kibana dashboards; owned RTMs and defect reporting.</li>
+            <li>Facilitated daily stand-ups, sprint reviews and functional design meetings; managed tasks in Azure DevOps.</li>
           </ul>
         </div>
       </div>
@@ -311,6 +303,8 @@
             <li>Cut release testing from 24 hours to 6 hours within 6 months via scheduled cloud automation.</li>
             <li>Built e2e web + API frameworks from scratch in Cypress with GitHub Actions CI/CD.</li>
             <li>Built a mobile framework from scratch in Appium (Python) for the Flutter app; automated Windows OTP flows with WinAppDriver.</li>
+            <li>Led a QA team in automation best practices using Cypress, JavaScript and Selenium Python, improving reusability and maintainability.</li>
+            <li>Managed A/B testing via Optimizely and API performance testing via JMeter/BlazeMeter.</li>
             <li>Promoted from QA Engineer to Senior QA Automation Engineer.</li>
           </ul>
         </div>
@@ -326,8 +320,9 @@
           <p class="tc-org">Intagleo Systems · Lahore, Pakistan</p>
           <p class="tc-context">PynWheel (interactive property-tour platform) and IntVue (recruitment/interview simulation).</p>
           <ul>
-            <li>Built frameworks from scratch: Selenium (Python) for a Vue.js/Node.js site, Appium (Python) for a Ruby on Rails app.</li>
-            <li>Delivered release demos to US-based clients; performed mobile compatibility/performance testing on Android and iOS.</li>
+            <li>Built frameworks from scratch: Selenium (Python) for a Vue.js/Node.js site, Appium (Python) for a Ruby on Rails app; automated REST API testing with Postman.</li>
+            <li>Created and maintained Requirements Traceability Matrices (RTM) mapped to product functionality.</li>
+            <li>Conducted regression, sanity and payment-module testing; delivered release demos to US-based clients; performed mobile compatibility/performance testing on Android and iOS.</li>
             <li>Promoted from Junior SQA Engineer to SQA Automation Engineer.</li>
           </ul>
         </div>
@@ -415,74 +410,233 @@
       <div class="carousel-track" id="carouselTrack">
 
         <blockquote class="t-card">
-          <p>"I am absolutely stunned by the dedication, good will, and technical proficiency of Awais. He put in a tremendous amount of extra work including an all-nighter even though I didn't ask him to and couldn't pay him for it, because he knew I was working against an externally set deadline. This is the kind of mix of professionalism, motivation, talent and charm that would earn him a plush salary if he came to the UK."</p>
+          <div class="t-body">
+            <p>"I am absolutely stunned by the dedication, good will, and technical proficiency of Awais. He put in a tremendous amount of extra work including an all-nighter even though I didn't ask him to and couldn't pay him for it, because he knew I was working against an externally set deadline. This is the kind of mix of professionalism, motivation, talent and charm that would earn him a plush salary if he came to the UK."</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
           <footer>
-            <div class="t-avatar" style="--hue:262">DF</div>
+            <div class="t-avatar" style="--hue:262"><img src="assets/testimonials/darrel.jpg" alt="Darrel F."></div>
             <div class="t-meta"><strong>Darrel F.</strong> — Professor of Cardiology <span class="t-src">Upwork · Verified client</span></div>
           </footer>
         </blockquote>
 
         <blockquote class="t-card">
-          <p>"Awais is the world's best JavaScript tester, I am convinced! A tremendous work ethic and extremely motivated, very highly recommended."</p>
+          <div class="t-body">
+            <p>"I had the pleasure of working with Awais, and I can wholeheartedly recommend him. He is one of those colleagues who makes collaboration great: approachable, communicative, and always willing to help. He took full ownership of our stress testing and automation setup, leading the implementation independently and delivering strong results. His mix of technical skill and teamwork makes him a valuable asset to any team!"</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
           <footer>
-            <div class="t-avatar" style="--hue:205">UC</div>
-            <div class="t-meta"><strong>Upwork Client</strong> — Playwright, realtime multi-window Vue.js app <span class="t-src">Upwork · 5.0 ★, $2,475 project</span></div>
-          </footer>
-        </blockquote>
-
-        <blockquote class="t-card">
-          <p>"One of the most thorough and dependable QA professionals I've ever met. His attention to detail is unmatched — he doesn't just test features, he dissects them. When Awais gives the green light, the product is solid."</p>
-          <footer>
-            <div class="t-avatar" style="--hue:28">HL</div>
-            <div class="t-meta"><strong>Hennie Lemmer</strong> — Senior Software Developer, Technicap Partners <span class="t-src">LinkedIn · direct manager</span></div>
-          </footer>
-        </blockquote>
-
-        <blockquote class="t-card">
-          <p>"He is one of those colleagues who makes collaboration great: approachable, communicative, and always willing to help. He took full ownership of our stress-testing and automation setup, leading the implementation independently and delivering strong results."</p>
-          <footer>
-            <div class="t-avatar" style="--hue:340">FR</div>
+            <div class="t-avatar" style="--hue:340"><img src="assets/testimonials/filippo.jpg" alt="Filippo Ragazzo"></div>
             <div class="t-meta"><strong>Filippo Ragazzo</strong> — Software Engineer, Storecove <span class="t-src">LinkedIn</span></div>
           </footer>
         </blockquote>
 
         <blockquote class="t-card">
-          <p>"A skilled and passionate Lead QA Automation expert. I highly recommend him for any role. He drove the entire testing approach including developing tools, managing bugs and issues, and communications around releases."</p>
+          <div class="t-body">
+            <p>"I had the pleasure of working with Awais and can confidently say he's one of the most thorough and dependable QA professionals I've ever met. His attention to detail is unmatched — he doesn't just test features, he dissects them. You can always trust that when Awais gives the green light, the product is solid. What really sets Awais apart is his mindset — he's genuinely invested in the quality and success of the product, and he's always eager to jump in…"</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
           <footer>
-            <div class="t-avatar" style="--hue:150">SG</div>
-            <div class="t-meta"><strong>Scott Galloway</strong> — Applied ML &amp; AI / Engineering Leader, CTO <span class="t-src">LinkedIn</span></div>
+            <div class="t-avatar" style="--hue:28"><img src="assets/testimonials/hennie.jpg" alt="Hennie Lemmer"></div>
+            <div class="t-meta"><strong>Hennie Lemmer</strong> — Senior Software Developer, Technicap Partners <span class="t-src">LinkedIn · direct manager</span></div>
           </footer>
         </blockquote>
 
         <blockquote class="t-card">
-          <p>"Exemplary skills and professionalism — very keen to work hard and effectively."</p>
+          <div class="t-body">
+            <p>"I have had the pleasure of working closely with Awais, our Senior QA Automation Engineer, for almost 2 years now. Awais has always impressed me with his positive attitude, competence, and dedication. His willingness to assist and go above and beyond to solve issues quickly and effectively made him THE go-to guy of our team. Awais is a true team player and his willingness to learn and ability to solve problems makes him an asset for any team."</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
           <footer>
-            <div class="t-avatar" style="--hue:45">UC</div>
-            <div class="t-meta"><strong>Upwork Client</strong> — FDA-standard E2E test system, medical device software <span class="t-src">Upwork · 5.0 ★, $900 project</span></div>
-          </footer>
-        </blockquote>
-
-        <blockquote class="t-card">
-          <p>"An outstanding professional who consistently demonstrates exceptional skills, dedication, and a remarkable work ethic. Awais has consistently excelled in software project management, always delivering high-quality results."</p>
-          <footer>
-            <div class="t-avatar" style="--hue:305">DG</div>
-            <div class="t-meta"><strong>Danielle Garner (Cox)</strong> — Project Delivery Manager, AFP <span class="t-src">LinkedIn</span></div>
-          </footer>
-        </blockquote>
-
-        <blockquote class="t-card">
-          <p>"His willingness to assist and go above and beyond to solve issues quickly and effectively made him THE go-to guy of our team. A true team player with the ability to learn and solve problems for any team."</p>
-          <footer>
-            <div class="t-avatar" style="--hue:190">IB</div>
+            <div class="t-avatar" style="--hue:190"><img src="assets/testimonials/ilse.jpg" alt="Ilse Burger"></div>
             <div class="t-meta"><strong>Ilse Burger</strong> — Finance Manager <span class="t-src">LinkedIn · ~2 years working together</span></div>
           </footer>
         </blockquote>
 
         <blockquote class="t-card">
-          <p>"An exceptional individual who has mastered the art of QA and automation testing. His dedication to ensuring software excellence is unparalleled — an eagle-eyed attention to detail, meticulously examining every aspect of software applications."</p>
+          <div class="t-body">
+            <p>"I am delighted to recommend Awais, with whom I have had the pleasure of working with over the past 18 months. Awais is an outstanding professional who consistently demonstrates exceptional skills, dedication, and a remarkable work ethic. In our time working together, Awais has consistently excelled in software project management, always delivering high-quality results. His meticulous attention to detail and unwavering commitment to excellence are evident in every project he undertook…"</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
+          <footer>
+            <div class="t-avatar" style="--hue:305"><img src="assets/testimonials/danielle.jpg" alt="Danielle Garner (Cox)"></div>
+            <div class="t-meta"><strong>Danielle Garner (Cox)</strong> — Project Delivery Manager, AFP Digital Food Safety <span class="t-src">LinkedIn</span></div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="t-card">
+          <div class="t-body">
+            <p>"Rawais is a skilled and passionate Lead QA Automation expert. I highly recommend him for any role. In my team he drove the entire testing approach including developing tools, managing bugs and issues, and communications around releases. He is passionate, driven and a keen learner of new approaches and technologies."</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
+          <footer>
+            <div class="t-avatar" style="--hue:150"><img src="assets/testimonials/scott.jpg" alt="Scott Galloway"></div>
+            <div class="t-meta"><strong>Scott Galloway</strong> — Applied ML &amp; AI / Engineering Leader, CTO at Woodturner <span class="t-src">LinkedIn</span></div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="t-card">
+          <div class="t-body">
+            <p>"Awais has a strong, positive &amp; hard work ethic. I thoroughly enjoyed working with Awais, he is skillful, organised and has a good sense of humour. He works well collaboratively as a team and individually, he is helpful, patient and supportive day to day when working with people. I would highly recommend Awais to businesses."</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
+          <footer>
+            <div class="t-avatar" style="--hue:130"><img src="assets/testimonials/evie.jpg" alt="Evie Woodfield"></div>
+            <div class="t-meta"><strong>Evie Woodfield</strong> — Head of Project Delivery, Big Green Compliance (AFP) <span class="t-src">LinkedIn</span></div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="t-card">
+          <div class="t-body">
+            <p>"Awais is a great team player. When target is a matter Awais is consistent in achieving it. A sharp learner, self motivated personality — go and get it attitude has always impressed me. His strength is that he focuses on the micro details of the functionality and succeeds in finding very critical bugs with the application. He is also very passionate about learning something out of his comfort zone."</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
+          <footer>
+            <div class="t-avatar" style="--hue:250"><img src="assets/testimonials/abdul-ahad.jpg" alt="Abdul Ahad Junaid"></div>
+            <div class="t-meta"><strong>Abdul Ahad Junaid</strong> — Senior Software Engineer <span class="t-src">LinkedIn</span></div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="t-card">
+          <div class="t-body">
+            <p>"Awais is an exceptional individual who has mastered the art of quality assurance (QA) and automation testing. Awais's passion and expertise in this field have not only made him an invaluable asset to any project but also a remarkable person to know. As a QA professional, he possesses an eagle-eyed attention to detail, meticulously examining every aspect of software applications to deliver flawless results. His commitment to upholding the highest standards of quality sets him apart as a true maestro in his craft. What truly makes Awais shine is his mastery of automation…"</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
           <footer>
             <div class="t-avatar" style="--hue:8">UA</div>
-            <div class="t-meta"><strong>Usama Anwar</strong> — Software / Mobile Developer, Flutter · Python <span class="t-src">LinkedIn</span></div>
+            <div class="t-meta"><strong>Usama Anwar</strong> — Software Engineer, Mobile Developer (Flutter/Python) <span class="t-src">LinkedIn</span></div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="t-card">
+          <div class="t-body">
+            <p>"I highly recommend Awais for his exceptional skills as an SQA Engineer. His expertise in software testing and attention to detail in identifying defects have been invaluable to our team's success. I remember how Awais came up with the root cause of a production issue that we were facing for many weeks when we were not able to reproduce it. I would like to congratulate him as he managed to learn automation tools in a very short period. This passion for continuous learning and dedication to staying up-to-date with the latest industry trends make him an asset to any organization."</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
+          <footer>
+            <div class="t-avatar" style="--hue:78"><img src="assets/testimonials/waleed.jpg" alt="Rana Waleed Manzoor"></div>
+            <div class="t-meta"><strong>Rana Waleed Manzoor</strong> — Senior Full Stack &amp; AI-Enabled Software Engineer <span class="t-src">LinkedIn</span></div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="t-card">
+          <div class="t-body">
+            <p>"Awais is very passionate and has great vision for his work. His focus keeps everything moving smoothly, he makes sure all the deadlines are met, and makes sure that whatever project he is working on meets the highest standards with his great motivational and inspirational support which further contributed to better outcomes on the company production."</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
+          <footer>
+            <div class="t-avatar" style="--hue:355"><img src="assets/testimonials/ali-raza.jpg" alt="Muhammad Ali Raza"></div>
+            <div class="t-meta"><strong>Muhammad Ali Raza</strong> — Senior Software Quality Assurance Engineer, Punjab IT Board <span class="t-src">LinkedIn</span></div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="t-card">
+          <div class="t-body">
+            <p>"Awais is a multi talented, hardworking, diligent and really friendly person. Not only as a QA, but also as a Project Manager, he ensures good quality and timely delivery of the products. While managing multiple projects at the same time, he still pays a close attention to detail to each one of them, not compromising the quality of the products in tight deadlines. He works efficiently as a team member and as a team manager and has the ability to scour hidden talent in people. His automation skills and contribution to our QA team were exceptional and any work handed over to him is considered done…"</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
+          <footer>
+            <div class="t-avatar" style="--hue:175">AR</div>
+            <div class="t-meta"><strong>Abdul Rehman</strong> — Sr. Mobile Engineer (Flutter + Native) <span class="t-src">LinkedIn</span></div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="t-card">
+          <div class="t-body">
+            <p>"Awais is highly professional and have always proven his fast learning skills. He is a team player and a competent resource to have in a team."</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
+          <footer>
+            <div class="t-avatar" style="--hue:288"><img src="assets/testimonials/zain.jpg" alt="Zain Saleem"></div>
+            <div class="t-meta"><strong>Zain Saleem</strong> — Senior Product Designer, PakWheels <span class="t-src">LinkedIn</span></div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="t-card">
+          <div class="t-body">
+            <p>"Awais is a great person with extremely polite and sober attitude. He has excellent work ethics. Awais is an extremely professional and talented SQA Engineer who genuinely enjoys his work. I worked on several projects with Awais, all were timely delivered. I professionally and personally recommend him."</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
+          <footer>
+            <div class="t-avatar" style="--hue:55"><img src="assets/testimonials/salahudin.jpg" alt="Salahudin Sallu"></div>
+            <div class="t-meta"><strong>Salahudin Sallu</strong> — Senior Software Engineer, Ruby on Rails / JavaScript / React <span class="t-src">LinkedIn</span></div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="t-card">
+          <div class="t-body">
+            <p>"Awais is very dedicated and hard working. Will definitely recommend."</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
+          <footer>
+            <div class="t-avatar" style="--hue:95"><img src="assets/testimonials/wasi.jpg" alt="Syed Wasi Haider"></div>
+            <div class="t-meta"><strong>Syed Wasi Haider</strong> — Senior Software Engineer, React.js / Ruby on Rails, Tkxel <span class="t-src">LinkedIn</span></div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="t-card">
+          <div class="t-body">
+            <p>"Awais is the world's best JavaScript tester, I am convinced! A tremendous work ethic and extremely motivated, very highly recommended."</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
+          <footer>
+            <div class="t-avatar" style="--hue:205">UC</div>
+            <div class="t-meta"><strong>Upwork Client</strong> — Playwright testing, realtime multi-window Vue.js app <span class="t-src">Upwork · 5.0 ★, $2,475 fixed price</span></div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="t-card">
+          <div class="t-body">
+            <p>Delivered a fast, professional fix to a client's Appium Inspector setup and edit script.</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
+          <footer>
+            <div class="t-avatar" style="--hue:60">UC</div>
+            <div class="t-meta"><strong>Upwork Client</strong> — Appium assistance, edit script <span class="t-src">Upwork · 5.0 ★, $20 fixed price</span></div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="t-card">
+          <div class="t-body">
+            <p>"Exemplary skills and professionalism — very keen to work hard and effectively."</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
+          <footer>
+            <div class="t-avatar" style="--hue:45">UC</div>
+            <div class="t-meta"><strong>Upwork Client</strong> — FDA-standard E2E test system, medical device software <span class="t-src">Upwork · 5.0 ★, $900 fixed price</span></div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="t-card">
+          <div class="t-body">
+            <p>"Amazingly proficient in Playwright. The initial conversation turned into several weeks of work, as we realised his skills and potential! He has his own unique style which is well thought-out…"</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
+          <footer>
+            <div class="t-avatar" style="--hue:92">UC</div>
+            <div class="t-meta"><strong>Upwork Client</strong> — Onboarding &amp; initial test prep <span class="t-src">Upwork · 5.0 ★, $1,050 fixed price</span></div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="t-card">
+          <div class="t-body">
+            <p>"I encountered an issue with the Appium Inspector related to the secure flag, which was preventing me from inspecting elements effectively. Awais swiftly addressed the problem with professionalism and expertise…"</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
+          <footer>
+            <div class="t-avatar" style="--hue:15">UC</div>
+            <div class="t-meta"><strong>Upwork Client</strong> — Appium secure flag issue <span class="t-src">Upwork · 5.0 ★, $15 fixed price</span></div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="t-card">
+          <div class="t-body">
+            <p>"Great work!"</p>
+            <button class="t-more" type="button" aria-expanded="false" hidden>Read more</button>
+          </div>
+          <footer>
+            <div class="t-avatar" style="--hue:220">UC</div>
+            <div class="t-meta"><strong>Upwork Client</strong> — User test, Android mobile app <span class="t-src">Upwork · 5.0 ★, $15 fixed price</span></div>
           </footer>
         </blockquote>
 
@@ -506,20 +660,33 @@
       <h2>Continuous learning, on the record</h2>
     </div>
     <div class="cert-grid reveal">
-      <div class="cert-item"><span>Test Automation with Playwright</span><small>TAU</small></div>
-      <div class="cert-item"><span>WinAppDriver</span><small>TAU</small></div>
-      <div class="cert-item"><span>Automation with Cypress</span><small>10PearlsU</small></div>
-      <div class="cert-item"><span>API Testing with Python</span><small>TAU</small></div>
+      <div class="cert-item"><span>Advance Playwright</span><small>TestAutomationU</small></div>
+      <div class="cert-item"><span>Test Automation with Playwright</span><small>TestAutomationU</small></div>
+      <div class="cert-item"><span>Web Element Locator Strategies</span><small>TestAutomationU</small></div>
+      <div class="cert-item"><span>WinAppDriver</span><small>TestAutomationU</small></div>
+      <div class="cert-item"><span>Advance Cypress</span><small>TestAutomationU</small></div>
+      <div class="cert-item"><span>Test Automation with Cypress</span><small>10Pearls University</small></div>
+      <div class="cert-item"><span>API Testing in Python</span><small>TestAutomationU</small></div>
       <div class="cert-item"><span>Selenium WebDriver with Python</span><small>Udemy</small></div>
-      <div class="cert-item"><span>Automated Visual Testing</span><small>TAU</small></div>
-      <div class="cert-item"><span>Appium 2.0</span><small>BlazeMeterU</small></div>
-      <div class="cert-item"><span>Robot Framework with Python</span><small>TAU</small></div>
+      <div class="cert-item"><span>Automated Visual Testing with Python</span><small>TestAutomationU</small></div>
+      <div class="cert-item"><span>Appium 2.0</span><small>BlazeMeter University</small></div>
+      <div class="cert-item"><span>Robot Framework</span><small>TestAutomationU</small></div>
       <div class="cert-item"><span>Postman API Automation</span><small>Udemy</small></div>
-      <div class="cert-item"><span>Scaling Tests with Docker</span><small>TAU</small></div>
-      <div class="cert-item"><span>JMeter (Load + API Testing)</span><small>Udemy</small></div>
-      <div class="cert-item"><span>BDD with Behave (Python)</span><small>TAU</small></div>
-      <div class="cert-item"><span>Continuous Integration with Jenkins</span><small>TAU</small></div>
+      <div class="cert-item"><span>Scaling Tests with Docker</span><small>TestAutomationU</small></div>
+      <div class="cert-item"><span>Master JMeter (Performance + Load + API Testing)</span><small>Udemy</small></div>
+      <div class="cert-item"><span>Behavior Driven Python with Pytest-BDD</span><small>TestAutomationU</small></div>
+      <div class="cert-item"><span>Continuous Integration with Jenkins</span><small>TestAutomationU</small></div>
+      <div class="cert-item"><span>Test Automation for Accessibility</span><small>TestAutomationU</small></div>
+      <div class="cert-item"><span>Introduction to pytest</span><small>TestAutomationU</small></div>
+      <div class="cert-item"><span>Python Programming</span><small>TestAutomationU</small></div>
+      <div class="cert-item"><span>Python (Beyond the Basics)</span><small>10Pearls University</small></div>
+      <div class="cert-item"><span>Design for Non-Designers</span><small>10Pearls University</small></div>
+      <div class="cert-item"><span>Git Crash Course</span><small>Udemy</small></div>
+      <div class="cert-item"><span>API Crash Course</span><small>Udemy</small></div>
+      <div class="cert-item"><span>Agile Crash Course</span><small>Udemy</small></div>
+      <div class="cert-item"><span>Data Protection and GDPR Awareness</span><small>VitalSkills.co.uk</small></div>
       <div class="cert-item"><span>PMI Kickoff – Agile</span><small>PMI</small></div>
+      <div class="cert-item"><span>Scrum Fundamentals Certified</span><small>VMEdu Inc.</small></div>
     </div>
   </section>
 
@@ -540,6 +707,7 @@
         <a href="https://github.com/awais-manzoor110" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/awaismanzoor110/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a href="https://www.upwork.com/freelancers/~019138e3ce881be2f4" target="_blank" rel="noopener">Upwork ↗</a>
+        <a href="https://wa.me/923000833097" target="_blank" rel="noopener">WhatsApp ↗</a>
         <a href="tel:+923000833097">+92 300 0833097</a>
       </div>
     </div>
@@ -552,8 +720,6 @@
     <p>© <span id="year"></span> Rana Awais Manzoor.</p>
   </div>
 </footer>
-
-<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
 
 <!-- CONTACT MODAL -->
 <div class="modal-overlay" id="contactModal" aria-hidden="true">
