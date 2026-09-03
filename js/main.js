@@ -159,6 +159,70 @@
   /* ---------- Back to top ---------- */
   const backToTop = document.getElementById("backToTop");
   backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  window.addEventListener("scroll", () => {
+    backToTop.classList.toggle("visible", window.scrollY > 500);
+  }, { passive: true });
+
+  /* ---------- Contact modal ---------- */
+  const modal = document.getElementById("contactModal");
+  const modalClose = document.getElementById("modalClose");
+  const openTriggers = document.querySelectorAll(".js-open-contact");
+  const contactForm = document.getElementById("contactForm");
+  const modalSubmit = document.getElementById("modalSubmit");
+  const modalStatus = document.getElementById("modalStatus");
+  let lastFocused = null;
+
+  function openModal() {
+    lastFocused = document.activeElement;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    const firstField = contactForm.querySelector('input[name="name"]');
+    if (firstField) firstField.focus();
+  }
+  function closeModal() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lastFocused) lastFocused.focus();
+  }
+  openTriggers.forEach(btn => btn.addEventListener("click", openModal));
+  modalClose.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+  });
+
+  function encodeForm(data) {
+    return Object.keys(data)
+      .map(k => encodeURIComponent(k) + "=" + encodeURIComponent(data[k]))
+      .join("&");
+  }
+
+  contactForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    modalSubmit.disabled = true;
+    modalStatus.textContent = "Sending…";
+    modalStatus.className = "modal-status";
+
+    const data = Object.fromEntries(new FormData(contactForm).entries());
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: encodeForm(data),
+    })
+      .then(() => {
+        modalStatus.textContent = "Message sent — I'll get back to you soon.";
+        modalStatus.className = "modal-status ok";
+        contactForm.reset();
+        setTimeout(closeModal, 1800);
+      })
+      .catch(() => {
+        modalStatus.textContent = "Something went wrong — please email me directly instead.";
+        modalStatus.className = "modal-status err";
+      })
+      .finally(() => { modalSubmit.disabled = false; });
+  });
 
   /* ---------- Cursor glow ---------- */
   const glow = document.querySelector(".cursor-glow");

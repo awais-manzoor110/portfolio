@@ -21,6 +21,10 @@
       <span class="brand-mark">AM</span>
       <span class="brand-text">awais<span class="dot">.</span>manzoor</span>
     </a>
+    <span class="status-badge">
+      <span class="status-dot"></span>
+      <span>tests: 248 passed</span>
+    </span>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -37,7 +41,7 @@
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
-      <a href="#contact" class="btn btn-sm btn-primary">Hire me</a>
+      <button class="btn btn-sm btn-primary js-open-contact">Hire me</button>
     </div>
   </nav>
 </header>
@@ -47,7 +51,13 @@
   <!-- HERO -->
   <section class="hero container">
     <div class="hero-copy reveal">
-      <p class="eyebrow">Senior QA Automation Engineer · Agentic Software Automation</p>
+      <div class="hero-id">
+        <div class="avatar-ring">
+          <img src="assets/awais-manzoor.jpg" alt="Rana Awais Manzoor" class="avatar-img" width="88" height="88">
+          <span class="avatar-status" title="Available for work"></span>
+        </div>
+        <p class="eyebrow">Senior QA Automation Engineer · Agentic Software Automation</p>
+      </div>
       <h1>Rana Awais Manzoor</h1>
       <p class="hero-lede">
         I build AI-assisted test automation frameworks that catch bugs before your users do —
@@ -60,9 +70,16 @@
         <span class="tag">Appium</span>
         <span class="tag">Claude Agentic QA</span>
       </div>
+      <div class="ci-strip" aria-hidden="true">
+        <span class="ci-item"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> build passing</span>
+        <span class="ci-sep">·</span>
+        <span class="ci-item">248/248 tests</span>
+        <span class="ci-sep">·</span>
+        <span class="ci-item">coverage 96%</span>
+      </div>
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">View my work</a>
-        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        <button class="btn btn-ghost js-open-contact">Get in touch</button>
       </div>
       <div class="hero-badges">
         <a href="https://github.com/awais-manzoor110" target="_blank" rel="noopener" class="social-chip" aria-label="GitHub">
@@ -95,18 +112,22 @@
   <section class="stats-section">
     <div class="container stats-grid">
       <div class="stat reveal">
+        <span class="stat-check">✓</span>
         <span class="stat-num" data-count="5.5" data-suffix="+">0</span>
         <span class="stat-label">Years in QA Automation</span>
       </div>
       <div class="stat reveal">
+        <span class="stat-check">✓</span>
         <span class="stat-num" data-count="90" data-suffix="%">0</span>
         <span class="stat-label">Max release-cycle time cut</span>
       </div>
       <div class="stat reveal">
+        <span class="stat-check">✓</span>
         <span class="stat-num" data-count="83" data-suffix="%">0</span>
         <span class="stat-label">Upwork Job Success Score</span>
       </div>
       <div class="stat reveal">
+        <span class="stat-check">✓</span>
         <span class="stat-num" data-count="14" data-suffix="">0</span>
         <span class="stat-label">LinkedIn recommendations</span>
       </div>
@@ -395,47 +416,74 @@
 
         <blockquote class="t-card">
           <p>"I am absolutely stunned by the dedication, good will, and technical proficiency of Awais. He put in a tremendous amount of extra work including an all-nighter even though I didn't ask him to and couldn't pay him for it, because he knew I was working against an externally set deadline. This is the kind of mix of professionalism, motivation, talent and charm that would earn him a plush salary if he came to the UK."</p>
-          <footer><strong>Darrel F.</strong> — Professor of Cardiology <span class="t-src">Upwork · Verified client</span></footer>
+          <footer>
+            <div class="t-avatar" style="--hue:262">DF</div>
+            <div class="t-meta"><strong>Darrel F.</strong> — Professor of Cardiology <span class="t-src">Upwork · Verified client</span></div>
+          </footer>
         </blockquote>
 
         <blockquote class="t-card">
           <p>"Awais is the world's best JavaScript tester, I am convinced! A tremendous work ethic and extremely motivated, very highly recommended."</p>
-          <footer><strong>Upwork Client</strong> — Playwright, realtime multi-window Vue.js app <span class="t-src">Upwork · 5.0 ★, $2,475 project</span></footer>
+          <footer>
+            <div class="t-avatar" style="--hue:205">UC</div>
+            <div class="t-meta"><strong>Upwork Client</strong> — Playwright, realtime multi-window Vue.js app <span class="t-src">Upwork · 5.0 ★, $2,475 project</span></div>
+          </footer>
         </blockquote>
 
         <blockquote class="t-card">
           <p>"One of the most thorough and dependable QA professionals I've ever met. His attention to detail is unmatched — he doesn't just test features, he dissects them. When Awais gives the green light, the product is solid."</p>
-          <footer><strong>Hennie Lemmer</strong> — Senior Software Developer, Technicap Partners <span class="t-src">LinkedIn · direct manager</span></footer>
+          <footer>
+            <div class="t-avatar" style="--hue:28">HL</div>
+            <div class="t-meta"><strong>Hennie Lemmer</strong> — Senior Software Developer, Technicap Partners <span class="t-src">LinkedIn · direct manager</span></div>
+          </footer>
         </blockquote>
 
         <blockquote class="t-card">
           <p>"He is one of those colleagues who makes collaboration great: approachable, communicative, and always willing to help. He took full ownership of our stress-testing and automation setup, leading the implementation independently and delivering strong results."</p>
-          <footer><strong>Filippo Ragazzo</strong> — Software Engineer, Storecove <span class="t-src">LinkedIn</span></footer>
+          <footer>
+            <div class="t-avatar" style="--hue:340">FR</div>
+            <div class="t-meta"><strong>Filippo Ragazzo</strong> — Software Engineer, Storecove <span class="t-src">LinkedIn</span></div>
+          </footer>
         </blockquote>
 
         <blockquote class="t-card">
           <p>"A skilled and passionate Lead QA Automation expert. I highly recommend him for any role. He drove the entire testing approach including developing tools, managing bugs and issues, and communications around releases."</p>
-          <footer><strong>Scott Galloway</strong> — Applied ML &amp; AI / Engineering Leader, CTO <span class="t-src">LinkedIn</span></footer>
+          <footer>
+            <div class="t-avatar" style="--hue:150">SG</div>
+            <div class="t-meta"><strong>Scott Galloway</strong> — Applied ML &amp; AI / Engineering Leader, CTO <span class="t-src">LinkedIn</span></div>
+          </footer>
         </blockquote>
 
         <blockquote class="t-card">
           <p>"Exemplary skills and professionalism — very keen to work hard and effectively."</p>
-          <footer><strong>Upwork Client</strong> — FDA-standard E2E test system, medical device software <span class="t-src">Upwork · 5.0 ★, $900 project</span></footer>
+          <footer>
+            <div class="t-avatar" style="--hue:45">UC</div>
+            <div class="t-meta"><strong>Upwork Client</strong> — FDA-standard E2E test system, medical device software <span class="t-src">Upwork · 5.0 ★, $900 project</span></div>
+          </footer>
         </blockquote>
 
         <blockquote class="t-card">
           <p>"An outstanding professional who consistently demonstrates exceptional skills, dedication, and a remarkable work ethic. Awais has consistently excelled in software project management, always delivering high-quality results."</p>
-          <footer><strong>Danielle Garner (Cox)</strong> — Project Delivery Manager, AFP <span class="t-src">LinkedIn</span></footer>
+          <footer>
+            <div class="t-avatar" style="--hue:305">DG</div>
+            <div class="t-meta"><strong>Danielle Garner (Cox)</strong> — Project Delivery Manager, AFP <span class="t-src">LinkedIn</span></div>
+          </footer>
         </blockquote>
 
         <blockquote class="t-card">
           <p>"His willingness to assist and go above and beyond to solve issues quickly and effectively made him THE go-to guy of our team. A true team player with the ability to learn and solve problems for any team."</p>
-          <footer><strong>Ilse Burger</strong> — Finance Manager <span class="t-src">LinkedIn · ~2 years working together</span></footer>
+          <footer>
+            <div class="t-avatar" style="--hue:190">IB</div>
+            <div class="t-meta"><strong>Ilse Burger</strong> — Finance Manager <span class="t-src">LinkedIn · ~2 years working together</span></div>
+          </footer>
         </blockquote>
 
         <blockquote class="t-card">
           <p>"An exceptional individual who has mastered the art of QA and automation testing. His dedication to ensuring software excellence is unparalleled — an eagle-eyed attention to detail, meticulously examining every aspect of software applications."</p>
-          <footer><strong>Usama Anwar</strong> — Software / Mobile Developer, Flutter · Python <span class="t-src">LinkedIn</span></footer>
+          <footer>
+            <div class="t-avatar" style="--hue:8">UA</div>
+            <div class="t-meta"><strong>Usama Anwar</strong> — Software / Mobile Developer, Flutter · Python <span class="t-src">LinkedIn</span></div>
+          </footer>
         </blockquote>
 
       </div>
@@ -483,13 +531,12 @@
         <h2>Let's ship something reliable</h2>
         <p>Open to freelance, contract and full-time QA automation work — web, mobile, desktop or API. Based in Lahore, Pakistan, working remote with teams worldwide.</p>
         <div class="contact-actions">
-          <a href="mailto:ranaawaismanzoor@gmail.com" class="btn btn-primary">
-            ranaawaismanzoor@gmail.com
-          </a>
+          <button class="btn btn-primary js-open-contact">Send a message</button>
           <button class="btn btn-ghost" id="copyEmail" data-email="ranaawaismanzoor@gmail.com">Copy email</button>
         </div>
       </div>
       <div class="contact-links">
+        <a href="mailto:ranaawaismanzoor@gmail.com">Email directly ↗</a>
         <a href="https://github.com/awais-manzoor110" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/awaismanzoor110/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a href="https://www.upwork.com/freelancers/~019138e3ce881be2f4" target="_blank" rel="noopener">Upwork ↗</a>
@@ -502,10 +549,44 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>© <span id="year"></span> Rana Awais Manzoor. Built with vanilla HTML, CSS &amp; JS.</p>
-    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+    <p>© <span id="year"></span> Rana Awais Manzoor.</p>
   </div>
 </footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<!-- CONTACT MODAL -->
+<div class="modal-overlay" id="contactModal" aria-hidden="true">
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <p class="eyebrow">$ send --to awais</p>
+    <h3 id="modalTitle">Send me a message</h3>
+    <p class="modal-sub">Drop your details below — it lands straight in my inbox.</p>
+
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contactForm">
+      <input type="hidden" name="form-name" value="contact">
+      <p class="hp-field"><label>Leave this empty: <input name="bot-field"></label></p>
+
+      <label class="field">
+        <span>Your name</span>
+        <input type="text" name="name" required autocomplete="name">
+      </label>
+      <label class="field">
+        <span>Your email</span>
+        <input type="email" name="email" required autocomplete="email">
+      </label>
+      <label class="field">
+        <span>Message</span>
+        <textarea name="message" rows="5" required></textarea>
+      </label>
+
+      <button type="submit" class="btn btn-primary modal-submit" id="modalSubmit">Send message</button>
+      <p class="modal-status" id="modalStatus" role="status"></p>
+    </form>
+  </div>
+</div>
 
 <script src="js/main.js"></script>
 </body>
