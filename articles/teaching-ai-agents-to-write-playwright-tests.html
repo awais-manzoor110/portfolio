@@ -137,31 +137,32 @@ else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentEle
 Every page object:
 - constructor takes `page: Page` only
 - exposes locators as getters, never resolved handles
+- selects by id; if the element has no id, add one to the app first
 - exposes actions as verbs: `submit()`, `openFilters()`
 - contains zero assertions
 - one purpose per method
 
 class {PageName} {
   constructor(private page: Page) {}
-  get {element}() { return this.page.getByRole('{role}', { name: '{name}' }); }
+  get {element}() { return this.page.locator('#{element-id}'); }
   async {action}() { /* single purpose */ }
 }</code></pre>
 
     <h3>2. Extract conventions from the repo, do not restate them</h3>
     <p>Conventions written by hand go stale the first time someone changes them. Conventions read from the codebase do not. Before generating anything, scan the existing specs and derive:</p>
     <ul>
-      <li>the dominant locator strategy — role, label, or test ID, and which test-ID attribute</li>
+      <li>the id naming convention already in use — kebab-case, prefixed by feature, or something else</li>
       <li>the fixture and helper imports that appear in most specs</li>
       <li>file and describe-block naming patterns</li>
       <li>whether the project is JavaScript or TypeScript, and which config the specs assume</li>
     </ul>
-    <p>Then hand the agent the <em>observed</em> convention rather than an aspirational one. If your repo actually uses <code>data-qa</code> attributes, that is what new tests should use, whatever the style guide says.</p>
+    <p>Then hand the agent the <em>observed</em> convention rather than an aspirational one. If your ids are named <code>invoice-approve-btn</code>, new ones should look like that too — an agent inventing its own naming scheme is how a codebase ends up with four conventions.</p>
 
     <h3>3. Check the output before it is written</h3>
     <p>This is the part that changes the outcome most, and it is the part most setups skip. A pre-write hook inspects the generated file and rejects it if it violates the rules — XPath selectors, fixed sleeps, assertions inside a page object, positional locators. The agent gets the rejection and the reason, and rewrites.</p>
     <pre><code>// simplified pre-write check
 const VIOLATIONS = [
-  [/page\.locator\(['"`]\/\//, 'XPath selector — use getByRole or getByTestId'],
+  [/page\.locator\(['"`]\/\//, 'XPath selector — add an id to the element and select on it'],
   [/waitForTimeout\(/,           'fixed sleep — use a web-first assertion'],
   [/\.(first|last|nth)\(/,       'positional locator — narrow the query instead'],
   [/expect\(/,                    'assertion inside a page object — assert in the test'],
@@ -176,9 +177,10 @@ export function checkBeforeWrite(path, source) {
 }</code></pre>
     <p>The difference between a lint rule and a pre-write hook is when the feedback lands. A lint failure in CI arrives after the agent has finished, the branch exists, and you have context-switched. A pre-write rejection arrives while the agent is still holding the whole task in context, and it fixes it itself.</p>
 
-    <h2>The locator problem across frameworks</h2>
-    <p>One thing that surprised me: the right locator strategy is not universal, it is framework-specific. React components with a design system usually expose good accessible roles. Angular Material renders wrapper elements that make naive role queries ambiguous. Svelte and Vue apps vary enormously depending on whether the team uses a component library at all.</p>
-    <p>So "prefer <code>getByRole</code>" is good advice that produces bad tests in some codebases. An adapter per framework — what to reach for first, what to fall back to, which wrapper elements to skip — produces noticeably more stable output than a single global rule.</p>
+    <h2>Why ids beat clever locators here in particular</h2>
+    <p>Role and label queries are framework-sensitive in a way that is easy to underestimate. React with a design system usually exposes clean accessible roles. Angular Material renders wrapper elements that make naive role queries ambiguous. Svelte and Vue vary enormously depending on whether the team uses a component library at all. So a single instruction like "prefer role queries" produces good tests in one repo and brittle ones in the next.</p>
+    <p>An id sidesteps all of it. The agent does not have to reason about how a component library renders, whether the accessible name includes the icon's alt text, or which wrapper swallowed the role — it selects the id and moves on. That predictability matters more when a machine is writing the locator than when a human is, because the human would have noticed the ambiguity and the agent will not.</p>
+    <p>The trade is that someone has to add the ids. In practice that lands in the same pull request as the feature, and it is a much smaller ongoing cost than maintaining locators that break whenever the markup shifts.</p>
 
     <div class="takeaway">
       <p><strong>The shift in what QA work is.</strong> Writing the hundredth page object by hand was never the valuable part. Deciding what makes a test durable, encoding that decision, and enforcing it automatically — that is the part that scales, and it is the part an agent cannot do for you because it requires knowing your system.</p>

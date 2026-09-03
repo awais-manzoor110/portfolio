@@ -144,9 +144,9 @@ export default async function globalSetup(config: FullConfig) {
   const browser = await chromium.launch();
   const page = await browser.newPage();
   await page.goto(process.env.BASE_URL + '/login');
-  await page.getByLabel('Email').fill(process.env.TEST_EMAIL!);
-  await page.getByLabel('Password').fill(process.env.TEST_PASSWORD!);
-  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.locator('#login-email').fill(process.env.TEST_EMAIL!);
+  await page.locator('#login-password').fill(process.env.TEST_PASSWORD!);
+  await page.locator('#login-submit').click();
   await page.waitForURL('**/dashboard');
   await page.context().storageState({ path: 'storage/auth.json' });
   await browser.close();
@@ -166,8 +166,8 @@ await page.waitForTimeout(3000);
 expect(await page.textContent('.toast')).toBe('Saved');
 
 // after
-await page.getByRole('button', { name: 'Save' }).click();
-await expect(page.getByRole('status')).toHaveText('Saved');</code></pre>
+await page.locator('#save-record').click();
+await expect(page.locator('#toast-message')).toHaveText('Saved');</code></pre>
     <p>Where you genuinely need to wait on something specific, wait on that thing — a response, a request, a URL — not on the clock.</p>
 
     <h2>Split smoke from full regression</h2>

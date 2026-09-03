@@ -127,18 +127,22 @@ else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentEle
 
     <h2>Locator rules</h2>
 
-    <h3>1. No XPath, no CSS descended from layout</h3>
-    <p>A selector like <code>//div[3]/span[2]</code> or <code>.container &gt; div:nth-child(4) .label</code> encodes the shape of the DOM, which is the single most volatile thing about a web app. Every layout change is a false failure. Use roles, labels, and test IDs — things that describe what the element <em>is</em>.</p>
-    <pre><code>// rejected
+    <h3>1. Locate by an id you put there on purpose</h3>
+    <p>My rule is that the element gets an <code>id</code> before the test gets written. If the markup does not have one, I add it, and then the test selects on that. It is a one-line change in the application and it removes an entire category of failure.</p>
+    <p>A selector like <code>//div[3]/span[2]</code> or <code>.container &gt; div:nth-child(4) .label</code> encodes the shape of the DOM, which is the most volatile thing about a web app — every layout change becomes a false failure. An id is the opposite: unique by definition, invisible to redesigns, and it does not shift when someone reorders a column.</p>
+    <pre><code>&lt;!-- add it in the app first --&gt;
+&lt;button id="approve-invoice"&gt;Approve&lt;/button&gt;
+
+// rejected
 page.locator('//div[@class="card"][3]//button')
 page.locator('.row:nth-child(2) > .actions > button')
 
 // accepted
-page.getByRole('button', { name: 'Approve' })
-page.getByTestId('approve-invoice')</code></pre>
+page.locator('#approve-invoice')</code></pre>
+    <p>Adding ids is a conversation with the developers, and it is worth having. The argument that lands is that it costs them one attribute and buys the team a suite that does not break on cosmetic changes. Where you genuinely cannot touch the markup — a third-party widget, an embedded iframe — fall back to a role or label query and accept that it is the weaker option.</p>
 
     <h3>2. No positional disambiguation</h3>
-    <p><code>.first()</code>, <code>.last()</code> and <code>.nth(2)</code> are almost always a sign that the locator is ambiguous and someone picked a match rather than fixing the query. The position changes when the data changes, and the test fails on a Tuesday for no reason. Narrow the locator by scope or by accessible name instead.</p>
+    <p><code>.first()</code>, <code>.last()</code> and <code>.nth(2)</code> are almost always a sign that the locator is ambiguous and someone picked a match rather than fixing the query. The position changes when the data changes, and the test fails on a Tuesday for no reason. If a query is ambiguous, that is usually the signal that the element needs an id, not that the test needs an index.</p>
 
     <h3>3. Locators are lazy, never resolved and stored</h3>
     <p>A Playwright <code>Locator</code> is a query, re-evaluated on use. An <code>ElementHandle</code> is a pointer to a specific node that goes stale the moment the component re-renders. Storing resolved handles across steps is a reliable source of "element is not attached to the DOM" failures.</p>
@@ -156,7 +160,7 @@ await page.waitForTimeout(5000);
 
 // accepted
 const download = page.waitForEvent('download');
-await page.getByRole('button', { name: 'Export' }).click();
+await page.locator('#export-report').click();
 await (await download).saveAs('/tmp/report.pdf');</code></pre>
 
     <h3>6. No manual retry loops inside a test</h3>
@@ -183,7 +187,7 @@ async verifyTotal(expected) {
 }
 
 // accepted — the page object exposes state
-get total() { return this.page.getByTestId('order-total'); }
+get total() { return this.page.locator('#order-total'); }
 // ...and the test decides
 await expect(checkout.total).toHaveText('$42.00');</code></pre>
 
