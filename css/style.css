@@ -192,6 +192,7 @@ html::before{
 }
 .brand{
   display:flex; align-items:center; gap:10px; font-weight:700; font-size: 1.02rem; letter-spacing:-.01em;
+  white-space: nowrap; flex-shrink:0;
   opacity:0; pointer-events:none; transform: translateY(-4px);
   transition: opacity .25s ease, transform .25s ease;
 }
@@ -576,13 +577,25 @@ html::before{
   .contact-card{ grid-template-columns: 1fr; }
   .contact-links{ border-left:none; border-top:1px solid var(--border); padding-left:0; padding-top: 24px; }
 }
-@media (max-width: 720px){
-  .nav-links, .nav-actions .btn{ display:none; }
-  .nav-toggle{ display:flex; }
+/* Seven links plus the brand and the actions need roughly 1030px. Below that
+   they wrap into the theme toggle, so the whole set collapses into the menu. */
+@media (max-width: 1024px){
+  .nav-links{ display:none; }
+  /* the menu button and the actions belong together on the right, otherwise
+     space-between strands the hamburger in the middle of the header */
+  .nav-actions{ margin-left:auto; order:2; }
+  .nav-toggle{ display:flex; order:3; }
   .nav-links.open{
     display:flex; flex-direction:column; position:absolute; top:68px; left:0; right:0;
-    background: var(--bg-soft); border-bottom:1px solid var(--border); padding: 20px 24px; gap:16px;
+    background: var(--bg-soft); border-bottom:1px solid var(--border);
+    padding: 16px clamp(20px, 2.6vw, 48px) 22px; gap:2px;
   }
+  .nav-links.open{ align-items: stretch; }
+  .nav-links.open .nav-link{ display:block; padding: 11px 14px; }
+}
+
+@media (max-width: 720px){
+  .nav-actions .btn{ display:none; }
   .project-grid{ grid-template-columns: 1fr; }
   .stats-grid{ grid-template-columns: repeat(2,1fr); gap:28px 16px; }
   .section{ padding: 70px 20px; }
