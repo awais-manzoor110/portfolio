@@ -130,22 +130,23 @@
 
   /* ---------- Testimonial carousel ---------- */
   const track = document.getElementById("carouselTrack");
-  const dotsWrap = document.getElementById("carDots");
   const cards = Array.from(track.children);
 
-  // activeIndex is the single source of truth for Prev/Next/autoplay —
-  // never re-derived from track.scrollLeft, since that read can lag or
-  // misreport while a smooth-scroll animation is still in flight,
-  // which was silently capping how far Next could advance.
+  // Navigation is the scrollbar plus drag/swipe — there are no arrows or dots.
+  // The snap targets are still needed so autoplay advances card-by-card and a
+  // released drag settles on a card edge instead of mid-card.
+  //
+  // activeIndex is the single source of truth for autoplay — never re-derived
+  // from track.scrollLeft, since that read can lag or misreport while a
+  // smooth-scroll animation is still in flight.
   let activeIndex = 0;
   let snapTargets = [];
-  let dots = [];
 
   // Trailing cards near the end can't scroll to a "start"-aligned position —
   // there's no more content after them to scroll into view. Those cards'
   // clamped offsets collapse onto the same max-scroll value, so we dedupe
-  // them into a single reachable target instead of handing out a dead dot
-  // per card that can never become active.
+  // them into a single reachable target rather than several that all resolve
+  // to the same scroll position.
   function computeSnapTargets() {
     const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
     const targets = [];
@@ -160,30 +161,29 @@
     return targets;
   }
 
-  function buildDots() {
+  function refreshSnapTargets() {
     snapTargets = computeSnapTargets();
-    dotsWrap.innerHTML = "";
-    dots = snapTargets.map((_, i) => {
-      const dot = document.createElement("span");
-      if (i === activeIndex) dot.classList.add("active");
-      dot.addEventListener("click", () => goToIndex(i));
-      dotsWrap.appendChild(dot);
-      return dot;
-    });
   }
 
-  function setActiveDot(i) {
-    activeIndex = i;
-    dots.forEach((d, idx) => d.classList.toggle("active", idx === i));
+  // The edge fades exist to soften a half-scrolled card. At either extreme
+  // there is nothing being cut off, so a fade there is just a vignette.
+  const viewport = track.parentElement;
+  // The track's own left padding means a rested scrollLeft at the start is 4,
+  // not 0, so the check needs slack — but far less than a card width.
+  const EDGE_SLACK = 12;
+  function refreshEdgeFades() {
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    viewport.classList.toggle("at-start", track.scrollLeft <= EDGE_SLACK);
+    viewport.classList.toggle("at-end", track.scrollLeft >= maxScroll - EDGE_SLACK);
   }
 
   function goToIndex(i) {
     const clamped = Math.max(0, Math.min(snapTargets.length - 1, i));
-    setActiveDot(clamped);
+    activeIndex = clamped;
     track.scrollTo({ left: snapTargets[clamped], behavior: "smooth" });
   }
 
-  // keep dots in sync if the user drags/swipes the track directly
+  // keep activeIndex honest when the user drags, swipes or uses the scrollbar
   function nearestIndex() {
     const scrollLeft = track.scrollLeft;
     let closest = 0, min = Infinity;
@@ -194,7 +194,8 @@
     return closest;
   }
 
-  buildDots();
+  refreshSnapTargets();
+  refreshEdgeFades();
 
   // "Read more" only appears when the clamped quote actually overflows —
   // measured post-layout rather than guessed from character count, so it
@@ -228,7 +229,10 @@
   let scrollTimeout;
   track.addEventListener("scroll", () => {
     clearTimeout(scrollTimeout);
-    scrollTimeout = setTimeout(() => setActiveDot(nearestIndex()), 120);
+    refreshEdgeFades();
+    scrollTimeout = setTimeout(() => {
+      activeIndex = nearestIndex();
+    }, 120);
   });
 
   let resizeTimeout;
@@ -236,13 +240,11 @@
     clearTimeout(resizeTimeout);
     resizeTimeout = setTimeout(() => {
       const prevIndex = activeIndex;
-      buildDots();
-      setActiveDot(Math.min(prevIndex, snapTargets.length - 1));
+      refreshSnapTargets();
+      refreshEdgeFades();
+      activeIndex = Math.min(prevIndex, snapTargets.length - 1);
     }, 200);
   });
-
-  document.getElementById("carPrev").addEventListener("click", () => goToIndex(activeIndex - 1));
-  document.getElementById("carNext").addEventListener("click", () => goToIndex(activeIndex + 1));
 
   // gentle autoplay, pauses on hover/touch
   let autoplay = setInterval(() => {

@@ -1,0 +1,67 @@
+# Rana Awais Manzoor
+
+> Senior QA Automation Engineer with 5.5+ years building AI-assisted test
+> automation frameworks for web, mobile, desktop and API applications.
+> Works fully remotely with distributed teams worldwide.
+> Available for freelance, contract and full-time work.
+
+## Summary
+
+Rana Awais Manzoor designs end-to-end test automation from the ground up
+rather than bolting it onto shipped software. He has led QA teams through
+Agile delivery at companies spanning fintech, e-commerce, medtech and
+business-information platforms, and is currently the sole QA engineer on an
+AI-driven echocardiography platform validating 100+ cardiac measurements
+produced by CNN models trained on 100,000+ images.
+
+## Core skills
+
+- Functional automation: Playwright, Cypress, Selenium WebDriver, Appium, WinAppDriver
+- API testing: Postman, REST, SOAP, GraphQL
+- Performance: JMeter, K6, BlazeMeter
+- CI/CD: GitHub Actions, Azure DevOps, Jenkins, Docker
+- Languages: Python, TypeScript, JavaScript
+- AI-assisted QA: Claude, ChatGPT and GitHub Copilot for test-case generation,
+  test-data generation and flaky-test triage
+
+## Measurable outcomes
+
+- Cut release regression testing from 2 hours to 10 minutes within 2 months
+  on an AI echocardiography platform.
+- Reduced release testing at Haier Pakistan from 24 hours to 6 hours via
+  scheduled cloud automation.
+- Shipped Playwright Dialect, an open-source authoring kit for AI coding agents.
+- 100% Job Success Score on Upwork; 14 LinkedIn recommendations.
+
+## Experience
+
+- QA Automation Engineer, Freelance / Self-Employed — Jun 2024 to present (Remote)
+- Senior QA Automation Engineer (Team Lead), Seamcor — Aug 2023 to May 2025 (Remote, UK)
+- Senior QA Automation Engineer (Team Lead), Haier Pakistan — Apr 2022 to Jul 2023 (Remote)
+- SQA Engineer, Intagleo Systems — Nov 2020 to Apr 2022 (Lahore, Pakistan)
+
+## Open source
+
+- [Playwright Dialect](https://github.com/awais-manzoor110): a zero-dependency
+  authoring kit that teaches AI coding agents to write Playwright tests in a
+  project's own house style, enforcing 12 test-quality invariants via a
+  pre-write hook. MIT licensed.
+
+## Articles
+
+- [How I cut release regression testing from 2 hours to 10 minutes](https://awais-manzoor-qa.netlify.app/articles/cutting-release-regression-from-2-hours-to-10-minutes.html)
+- [12 test-quality invariants that stop flaky tests before they are written](https://awais-manzoor-qa.netlify.app/articles/test-quality-invariants-that-stop-flaky-tests.html)
+- [Teaching AI coding agents to write Playwright tests in your house style](https://awais-manzoor-qa.netlify.app/articles/teaching-ai-agents-to-write-playwright-tests.html)
+
+## Links
+
+- [Portfolio](https://awais-manzoor-qa.netlify.app/)
+- [LinkedIn](https://www.linkedin.com/in/awaismanzoor110/)
+- [GitHub](https://github.com/awais-manzoor110)
+- [Upwork](https://www.upwork.com/freelancers/~019138e3ce881be2f4)
+
+## Contact
+
+- Email: ranaawaismanzoor@gmail.com
+- WhatsApp / phone: +92 300 0833097
+- Works: fully remote, worldwide — regularly covers US, UK, European and APAC working hours

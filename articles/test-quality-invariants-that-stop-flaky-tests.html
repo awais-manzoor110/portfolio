@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 test-quality invariants that stop flaky tests before they are written | Rana Awais Manzoor</title>
+<meta name="description" content="Flakiness is authored, not discovered. These are the twelve rules I enforce at write time — on locators, waiting, isolation and structure — and how to make breaking them inconvenient.">
+<meta name="author" content="Rana Awais Manzoor">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://awais-manzoor-qa.netlify.app/articles/test-quality-invariants-that-stop-flaky-tests.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0e14" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Rana Awais Manzoor — QA Automation Engineer">
+<meta property="og:title" content="12 test-quality invariants that stop flaky tests before they are written">
+<meta property="og:description" content="Flakiness is authored, not discovered. These are the twelve rules I enforce at write time — on locators, waiting, isolation and structure — and how to make breaking them inconvenient.">
+<meta property="og:url" content="https://awais-manzoor-qa.netlify.app/articles/test-quality-invariants-that-stop-flaky-tests.html">
+<meta property="og:image" content="https://awais-manzoor-qa.netlify.app/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:author" content="Rana Awais Manzoor">
+<meta property="article:published_time" content="2026-09-04">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="12 test-quality invariants that stop flaky tests before they are written">
+<meta name="twitter:description" content="Flakiness is authored, not discovered. These are the twelve rules I enforce at write time — on locators, waiting, isolation and structure — and how to make breaking them inconvenient.">
+<meta name="twitter:image" content="https://awais-manzoor-qa.netlify.app/assets/og-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script>
+/* set the theme before first paint so there is no flash of the wrong palette */
+(function(){try{var t=localStorage.getItem("theme");
+if(t)document.documentElement.setAttribute("data-theme",t);
+else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.setAttribute("data-theme","light");}catch(e){}})();
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://awais-manzoor-qa.netlify.app/articles/test-quality-invariants-that-stop-flaky-tests.html#article",
+   "headline": "12 test-quality invariants that stop flaky tests before they are written",
+   "description": "Flakiness is authored, not discovered. These are the twelve rules I enforce at write time — on locators, waiting, isolation and structure — and how to make breaking them inconvenient.",
+   "url": "https://awais-manzoor-qa.netlify.app/articles/test-quality-invariants-that-stop-flaky-tests.html",
+   "datePublished": "2026-09-04",
+   "dateModified": "2026-09-04",
+   "inLanguage": "en",
+   "wordCount": 1350,
+   "image": "https://awais-manzoor-qa.netlify.app/assets/og-cover.jpg",
+   "author": {
+    "@type": "Person",
+    "@id": "https://awais-manzoor-qa.netlify.app/#person",
+    "name": "Rana Awais Manzoor",
+    "url": "https://awais-manzoor-qa.netlify.app/"
+   },
+   "publisher": {
+    "@id": "https://awais-manzoor-qa.netlify.app/#person"
+   },
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://awais-manzoor-qa.netlify.app/articles/test-quality-invariants-that-stop-flaky-tests.html"
+   },
+   "isPartOf": {
+    "@id": "https://awais-manzoor-qa.netlify.app/#website"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://awais-manzoor-qa.netlify.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Articles",
+     "item": "https://awais-manzoor-qa.netlify.app/articles/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "12 test-quality invariants that stop flaky tests before they are written"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header class="article-header">
+  <nav class="article-nav">
+    <a href="../index.html" class="brand" style="opacity:1;pointer-events:auto;transform:none">
+      <span class="brand-mark"><img src="../assets/awais-manzoor.jpg" alt="Rana Awais Manzoor"></span>
+      <span class="brand-text">Awais Manzoor</span>
+    </a>
+    <div class="nav-actions">
+      <a href="index.html" class="article-back">All articles</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle colour theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="../index.html#contact" class="btn btn-primary btn-sm">Hire me</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <article class="article">
+    <div class="article-meta">
+      <span>2026-09-04</span><span class="sep">·</span><span>8 min read</span>
+      <span class="sep">·</span><span>Rana Awais Manzoor</span>
+    </div>
+    <h1>12 test-quality invariants that stop flaky tests before they are written</h1>
+    <p class="article-standfirst">Flakiness is authored, not discovered. These are the twelve rules I enforce at write time — on locators, waiting, isolation and structure — and how to make breaking them inconvenient.</p>
+    <p>Most teams treat flaky tests as a maintenance problem: the suite goes red, someone investigates, someone adds a retry. That loop never ends, because the flakiness was written into the test on the day it was authored.</p>
+    <p>The alternative is to make the bad version hard to write. While building <a href="https://github.com/awais-manzoor110" target="_blank" rel="noopener">Playwright Dialect</a>, an authoring kit for AI coding agents, I had to write down what "a test that will not go flaky" actually means, precisely enough that a pre-write hook could check it. These are the twelve rules that came out of it. They are enforced before the file is written, not flagged afterwards in review.</p>
+
+    <h2>Locator rules</h2>
+
+    <h3>1. No XPath, no CSS descended from layout</h3>
+    <p>A selector like <code>//div[3]/span[2]</code> or <code>.container &gt; div:nth-child(4) .label</code> encodes the shape of the DOM, which is the single most volatile thing about a web app. Every layout change is a false failure. Use roles, labels, and test IDs — things that describe what the element <em>is</em>.</p>
+    <pre><code>// rejected
+page.locator('//div[@class="card"][3]//button')
+page.locator('.row:nth-child(2) > .actions > button')
+
+// accepted
+page.getByRole('button', { name: 'Approve' })
+page.getByTestId('approve-invoice')</code></pre>
+
+    <h3>2. No positional disambiguation</h3>
+    <p><code>.first()</code>, <code>.last()</code> and <code>.nth(2)</code> are almost always a sign that the locator is ambiguous and someone picked a match rather than fixing the query. The position changes when the data changes, and the test fails on a Tuesday for no reason. Narrow the locator by scope or by accessible name instead.</p>
+
+    <h3>3. Locators are lazy, never resolved and stored</h3>
+    <p>A Playwright <code>Locator</code> is a query, re-evaluated on use. An <code>ElementHandle</code> is a pointer to a specific node that goes stale the moment the component re-renders. Storing resolved handles across steps is a reliable source of "element is not attached to the DOM" failures.</p>
+
+    <h2>Waiting rules</h2>
+
+    <h3>4. No fixed sleeps</h3>
+    <p><code>waitForTimeout</code> is either too short, in which case the test is flaky, or too long, in which case the suite is slow. Usually both, in different places. Web-first assertions retry on their own.</p>
+
+    <h3>5. Wait on the specific thing, not on the clock</h3>
+    <p>If a test needs the app to have finished a request, wait on that request. If it needs a URL, wait on the URL. Waiting on time is a guess about how long a machine you do not control will take today.</p>
+    <pre><code>// rejected
+await page.click('#export');
+await page.waitForTimeout(5000);
+
+// accepted
+const download = page.waitForEvent('download');
+await page.getByRole('button', { name: 'Export' }).click();
+await (await download).saveAs('/tmp/report.pdf');</code></pre>
+
+    <h3>6. No manual retry loops inside a test</h3>
+    <p>If a test contains a <code>for</code> loop that polls until something is true, it is reimplementing the retry logic the framework already provides, usually without the timeout handling. Use the assertion.</p>
+
+    <h2>Isolation rules</h2>
+
+    <h3>7. Each test creates the data it needs</h3>
+    <p>Tests that read fixtures created by other tests cannot run in parallel and cannot run alone. This is the rule that most often blocks a suite from being sharded, and it is the most expensive to retrofit.</p>
+
+    <h3>8. No shared mutable state between tests</h3>
+    <p>Module-level variables that one test writes and another reads make the suite order-dependent. Order dependence is invisible until you turn on parallelism, and then it looks like random failure.</p>
+
+    <h3>9. Tests must pass in any order and in isolation</h3>
+    <p>The practical check: <code>npx playwright test --repeat-each=3 --workers=4</code> against a stable build. Anything that fails there is order-dependent, not flaky.</p>
+
+    <h2>Structure rules</h2>
+
+    <h3>10. Page objects expose actions, not assertions</h3>
+    <p>When a page object asserts, the failure message points at the page object rather than at the test, and two tests that need slightly different assertions end up with two nearly identical methods. Page objects should return state; tests should judge it.</p>
+    <pre><code>// rejected — the page object decides what "correct" means
+async verifyTotal(expected) {
+  expect(await this.total.textContent()).toBe(expected);
+}
+
+// accepted — the page object exposes state
+get total() { return this.page.getByTestId('order-total'); }
+// ...and the test decides
+await expect(checkout.total).toHaveText('$42.00');</code></pre>
+
+    <h3>11. One purpose per page-object method</h3>
+    <p>A method called <code>loginAndNavigateToDashboardAndOpenSettings</code> cannot be reused, and when it fails you do not know which third of it broke. Methods should do one thing named after that thing.</p>
+
+    <h3>12. One reason to fail per test</h3>
+    <p>A test that asserts eight unrelated things is eight tests wearing a trenchcoat. It fails on the first one and hides the rest, and its name cannot describe what broke. If the name needs "and" in it, split it.</p>
+
+    <div class="takeaway">
+      <p><strong>Why enforce at write time.</strong> Code review catches these inconsistently, because reviewers are looking at behaviour, not at durability, and because a test that passes today looks fine. A pre-write hook catches every instance, has no bad days, and — importantly for AI-generated tests — refuses the output before it ever reaches the branch.</p>
+    </div>
+
+    <h2>Making the rules enforceable</h2>
+    <p>Rules only help if breaking them is inconvenient. Three levels, cheapest first:</p>
+    <ul>
+      <li><strong>Lint rules.</strong> <code>eslint-plugin-playwright</code> covers several of these — no conditional expects, no forced timeouts, no useless awaits. This is the cheapest starting point and you should turn it on today.</li>
+      <li><strong>A pre-commit hook.</strong> Catches violations before they reach CI, so the feedback arrives while the author still has context.</li>
+      <li><strong>A pre-write hook.</strong> Relevant when an AI agent is generating the test: the file is checked against the invariants before it is written to disk, so a violating test is never created in the first place.</li>
+    </ul>
+    <p>That last one only became necessary once agents were writing most of the first drafts. An agent will happily produce a technically working test full of XPath and sleeps, because that pattern is extremely common in its training data. The invariants are how you tell it what your codebase considers correct.</p>
+
+    <div class="article-cta">
+      <p>I build test automation that runs on every release, not once a quarter. Open to remote work worldwide.</p>
+      <a href="../index.html#contact" class="btn btn-primary">Get in touch</a>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; <span id="year"></span> Rana Awais Manzoor.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+var root = document.documentElement;
+document.getElementById("themeToggle").addEventListener("click", function(){
+  var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+  root.setAttribute("data-theme", next);
+  try{ localStorage.setItem("theme", next); }catch(e){}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Articles on test automation, Playwright and AI-assisted QA | Rana Awais Manzoor</title>
+<meta name="description" content="Write-ups on cutting regression run time, preventing flaky tests, and getting AI coding agents to produce test code that matches your conventions.">
+<meta name="author" content="Rana Awais Manzoor">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://awais-manzoor-qa.netlify.app/articles/">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0e14" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rana Awais Manzoor — QA Automation Engineer">
+<meta property="og:title" content="Articles on test automation, Playwright and AI-assisted QA">
+<meta property="og:description" content="Write-ups on cutting regression run time, preventing flaky tests, and getting AI coding agents to produce test code that matches your conventions.">
+<meta property="og:url" content="https://awais-manzoor-qa.netlify.app/articles/">
+<meta property="og:image" content="https://awais-manzoor-qa.netlify.app/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:author" content="Rana Awais Manzoor">
+<meta property="article:published_time" content="2026-09-04">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Articles on test automation, Playwright and AI-assisted QA">
+<meta name="twitter:description" content="Write-ups on cutting regression run time, preventing flaky tests, and getting AI coding agents to produce test code that matches your conventions.">
+<meta name="twitter:image" content="https://awais-manzoor-qa.netlify.app/assets/og-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script>
+/* set the theme before first paint so there is no flash of the wrong palette */
+(function(){try{var t=localStorage.getItem("theme");
+if(t)document.documentElement.setAttribute("data-theme",t);
+else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.setAttribute("data-theme","light");}catch(e){}})();
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "@id": "https://awais-manzoor-qa.netlify.app/articles/#collection",
+   "url": "https://awais-manzoor-qa.netlify.app/articles/",
+   "name": "Articles on test automation, Playwright and AI-assisted QA",
+   "description": "Write-ups on cutting regression run time, preventing flaky tests, and getting AI coding agents to produce test code that matches your conventions.",
+   "isPartOf": {
+    "@id": "https://awais-manzoor-qa.netlify.app/#website"
+   },
+   "about": {
+    "@id": "https://awais-manzoor-qa.netlify.app/#person"
+   },
+   "hasPart": [
+    {
+     "@type": "BlogPosting",
+     "headline": "How I cut release regression testing from 2 hours to 10 minutes",
+     "description": "The specific changes that took a Playwright regression suite from a two-hour serial run to a ten-minute sharded one — parallelism, session reuse, API-driven setup and deleting every hard wait.",
+     "url": "https://awais-manzoor-qa.netlify.app/articles/cutting-release-regression-from-2-hours-to-10-minutes.html",
+     "datePublished": "2026-09-04",
+     "author": {
+      "@id": "https://awais-manzoor-qa.netlify.app/#person"
+     }
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "12 test-quality invariants that stop flaky tests before they are written",
+     "description": "Flakiness is authored, not discovered. These are the twelve rules I enforce at write time — on locators, waiting, isolation and structure — and how to make breaking them inconvenient.",
+     "url": "https://awais-manzoor-qa.netlify.app/articles/test-quality-invariants-that-stop-flaky-tests.html",
+     "datePublished": "2026-09-04",
+     "author": {
+      "@id": "https://awais-manzoor-qa.netlify.app/#person"
+     }
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "Teaching AI coding agents to write Playwright tests in your house style",
+     "description": "Agents produce technically working Playwright tests full of XPath and sleeps, because that is the average of their training data. Templates, extracted conventions and a pre-write hook fix it.",
+     "url": "https://awais-manzoor-qa.netlify.app/articles/teaching-ai-agents-to-write-playwright-tests.html",
+     "datePublished": "2026-09-04",
+     "author": {
+      "@id": "https://awais-manzoor-qa.netlify.app/#person"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://awais-manzoor-qa.netlify.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Articles"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header class="article-header">
+  <nav class="article-nav">
+    <a href="../index.html" class="brand" style="opacity:1;pointer-events:auto;transform:none">
+      <span class="brand-mark"><img src="../assets/awais-manzoor.jpg" alt="Rana Awais Manzoor"></span>
+      <span class="brand-text">Awais Manzoor</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" class="article-back">Portfolio</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle colour theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="../index.html#contact" class="btn btn-primary btn-sm">Hire me</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="section container">
+    <div class="section-head">
+      <p class="eyebrow">Articles</p>
+      <h2>Notes from the test suite</h2>
+    </div>
+    <div class="post-list">
+      <a class="post-card" href="cutting-release-regression-from-2-hours-to-10-minutes.html">
+        <div class="article-meta"><span>2026-09-04</span><span class="sep">·</span><span>9 min read</span></div>
+        <h2>How I cut release regression testing from 2 hours to 10 minutes</h2>
+        <p>The specific changes that took a Playwright regression suite from a two-hour serial run to a ten-minute sharded one — parallelism, session reuse, API-driven setup and deleting every hard wait.</p>
+      </a>
+      <a class="post-card" href="test-quality-invariants-that-stop-flaky-tests.html">
+        <div class="article-meta"><span>2026-09-04</span><span class="sep">·</span><span>8 min read</span></div>
+        <h2>12 test-quality invariants that stop flaky tests before they are written</h2>
+        <p>Flakiness is authored, not discovered. These are the twelve rules I enforce at write time — on locators, waiting, isolation and structure — and how to make breaking them inconvenient.</p>
+      </a>
+      <a class="post-card" href="teaching-ai-agents-to-write-playwright-tests.html">
+        <div class="article-meta"><span>2026-09-04</span><span class="sep">·</span><span>8 min read</span></div>
+        <h2>Teaching AI coding agents to write Playwright tests in your house style</h2>
+        <p>Agents produce technically working Playwright tests full of XPath and sleeps, because that is the average of their training data. Templates, extracted conventions and a pre-write hook fix it.</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; <span id="year"></span> Rana Awais Manzoor.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+var root = document.documentElement;
+document.getElementById("themeToggle").addEventListener("click", function(){
+  var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+  root.setAttribute("data-theme", next);
+  try{ localStorage.setItem("theme", next); }catch(e){}
+});
+</script>
+</body>
+</html>
