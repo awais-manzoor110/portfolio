@@ -377,7 +377,8 @@
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: encodeForm(data),
     })
-      .then(() => {
+      .then((res) => {
+        if (!res.ok) throw new Error("Form submission failed: " + res.status);
         modalStatus.textContent = "Message sent — I'll get back to you soon.";
         modalStatus.className = "modal-status ok";
         contactForm.reset();
