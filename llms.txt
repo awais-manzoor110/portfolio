@@ -1,9 +1,32 @@
 # Rana Awais Manzoor
 
-> Senior QA Automation Engineer with 5.5+ years building AI-assisted test
+> Senior QA Automation Engineer (SDET) with 5.5+ years building AI-assisted test
 > automation frameworks for web, mobile, desktop and API applications.
 > Works fully remotely with distributed teams worldwide.
 > Available for freelance, contract and full-time work.
+
+Last updated: 2026-11-16
+
+## Hire
+
+- Engagements: freelance, contract or full-time, fully remote, worldwide.
+- Hours: overlaps with US, UK, European and APAC working hours.
+- Response time: usually within one business day.
+- Contact: ranaawaismanzoor@gmail.com, or the form at [awais-manzoor-qa.netlify.app/#contact](https://awais-manzoor-qa.netlify.app/#contact)
+
+## Services
+
+- Test automation frameworks from scratch: Playwright, Cypress, Selenium WebDriver
+  or Appium, with page objects, fixtures, test data and reporting, wired into CI.
+- Faster, stable regression suites: parallel runs, session reuse, API-driven
+  setup and no hard waits. One suite went from 2 hours to 10 minutes.
+- CI/CD test pipelines: GitHub Actions, Azure DevOps, Jenkins, GitLab CI, Docker.
+- API and performance testing: REST, SOAP and GraphQL with Postman or Playwright;
+  load testing with JMeter, K6 and BlazeMeter.
+- Mobile and desktop automation: Appium for Android, iOS and Flutter apps;
+  WinAppDriver for Windows desktop flows.
+- AI-assisted test authoring: Claude Code, GitHub Copilot or ChatGPT set up to
+  write tests in a project's house style, with checks that block flaky patterns.
 
 ## Summary
 
@@ -42,10 +65,23 @@ produced by CNN models trained on 100,000+ images.
 
 ## Open source
 
-- [Playwright Dialect](https://github.com/awais-manzoor110): a zero-dependency
+- [Playwright Dialect](https://github.com/awais-manzoor110/playwright-dialect): a zero-dependency
   authoring kit that teaches AI coding agents to write Playwright tests in a
   project's own house style, enforcing 12 test-quality invariants via a
   pre-write hook. MIT licensed.
+
+## Projects
+
+- [TMDB](https://github.com/awais-manzoor110/TMDB): Playwright + TypeScript UI suite
+  for The Movie Database, page objects and fixtures, 5-shard GitHub Actions CI.
+- [Playwright-Tests-TypeScript](https://github.com/awais-manzoor110/Playwright-Tests-TypeScript):
+  UI and API tests against demoqa.com, with Book Store API flows using Faker data.
+- [Playwirght_E2E_flow](https://github.com/awais-manzoor110/Playwirght_E2E_flow): a full
+  purchase flow on the Demoblaze store in Playwright with the Page Object Model.
+- [OpenWeatherMap](https://github.com/awais-manzoor110/OpenWeatherMap): Selenium + Pytest
+  checks for OpenWeatherMap search, alerts and forecasts, with Allure reporting.
+- [Swag_Labs_E2E_Suite](https://github.com/awais-manzoor110/Swag_Labs_E2E_Suite): Selenium +
+  Pytest login-to-checkout flow for the Swag Labs demo store.
 
 ## Articles
 
