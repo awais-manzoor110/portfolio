@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,10 +11,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0e14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f2ec">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Rana Awais Manzoor — QA Automation Engineer">
+<meta property="og:site_name" content="Rana Awais Manzoor">
 <meta property="og:title" content="Teaching AI coding agents to write Playwright tests in your house style">
 <meta property="og:description" content="Agents produce technically working Playwright tests full of XPath and sleeps, because that is the average of their training data. Templates, extracted conventions and a pre-write hook fix it.">
 <meta property="og:url" content="https://awais-manzoor-qa.netlify.app/articles/teaching-ai-agents-to-write-playwright-tests.html">
@@ -29,13 +28,11 @@
 <meta name="twitter:image" content="https://awais-manzoor-qa.netlify.app/assets/og-cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <script>
-/* set the theme before first paint so there is no flash of the wrong palette */
-(function(){try{var t=localStorage.getItem("theme");
-if(t)document.documentElement.setAttribute("data-theme",t);
-else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.setAttribute("data-theme","light");}catch(e){}})();
+/* light is the default; apply a saved choice before first paint so there is no flash */
+(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
 </script>
 <script type="application/ld+json">
 {
@@ -99,17 +96,17 @@ else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentEle
 
 <header class="article-header">
   <nav class="article-nav">
-    <a href="../index.html" class="brand" style="opacity:1;pointer-events:auto;transform:none">
+    <a href="../" class="brand" style="opacity:1;pointer-events:auto;transform:none">
       <span class="brand-mark"><img src="../assets/awais-manzoor.jpg" alt="Rana Awais Manzoor"></span>
       <span class="brand-text">Awais Manzoor</span>
     </a>
     <div class="nav-actions">
-      <a href="index.html" class="article-back">All articles</a>
+      <a href="./" class="article-back">All articles</a>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle colour theme">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
-      <a href="../index.html#contact" class="btn btn-primary btn-sm">Hire me</a>
+      <a href="../#contact" class="btn btn-primary btn-sm">Hire me</a>
     </div>
   </nav>
 </header>
@@ -126,7 +123,7 @@ else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentEle
     <p>This is not a model problem. It is a context problem. The agent has seen millions of Playwright tests and is reproducing the average of them. Your house style is not the average, and nothing in the prompt told it what your house style is.</p>
 
     <h2>Why "follow our conventions" does not work</h2>
-    <p>The obvious fix is to put the conventions in the prompt. It helps, and it degrades quickly. Prose instructions compete with everything else in the context window, they get summarised away in long sessions, and they are unenforceable — the agent decides whether it complied, and it usually believes it did.</p>
+    <p>The obvious fix is to put the conventions in the prompt. It helps, and it degrades quickly. Prose instructions compete with everything else in the context window, they get summarised away in long sessions, and they are unenforceable. The agent decides whether it complied, and it usually believes it did.</p>
     <p>What works better is to stop describing the conventions and start supplying them as structure.</p>
 
     <h2>Three things that actually move the output</h2>
@@ -151,15 +148,15 @@ class {PageName} {
     <h3>2. Extract conventions from the repo, do not restate them</h3>
     <p>Conventions written by hand go stale the first time someone changes them. Conventions read from the codebase do not. Before generating anything, scan the existing specs and derive:</p>
     <ul>
-      <li>the id naming convention already in use — kebab-case, prefixed by feature, or something else</li>
+      <li>the id naming convention already in use (kebab-case, prefixed by feature, or something else)</li>
       <li>the fixture and helper imports that appear in most specs</li>
       <li>file and describe-block naming patterns</li>
       <li>whether the project is JavaScript or TypeScript, and which config the specs assume</li>
     </ul>
-    <p>Then hand the agent the <em>observed</em> convention rather than an aspirational one. If your ids are named <code>invoice-approve-btn</code>, new ones should look like that too — an agent inventing its own naming scheme is how a codebase ends up with four conventions.</p>
+    <p>Then hand the agent the <em>observed</em> convention rather than an aspirational one. If your ids are named <code>invoice-approve-btn</code>, new ones should look like that too. An agent inventing its own naming scheme is how a codebase ends up with four conventions.</p>
 
     <h3>3. Check the output before it is written</h3>
-    <p>This is the part that changes the outcome most, and it is the part most setups skip. A pre-write hook inspects the generated file and rejects it if it violates the rules — XPath selectors, fixed sleeps, assertions inside a page object, positional locators. The agent gets the rejection and the reason, and rewrites.</p>
+    <p>This is the part that changes the outcome most, and it is the part most setups skip. A pre-write hook inspects the generated file and rejects it if it violates the rules: XPath selectors, fixed sleeps, assertions inside a page object, positional locators. The agent gets the rejection and the reason, and rewrites.</p>
     <pre><code>// simplified pre-write check
 const VIOLATIONS = [
   [/page\.locator\(['"`]\/\//, 'XPath selector — add an id to the element and select on it'],
@@ -179,22 +176,22 @@ export function checkBeforeWrite(path, source) {
 
     <h2>Why ids beat clever locators here in particular</h2>
     <p>Role and label queries are framework-sensitive in a way that is easy to underestimate. React with a design system usually exposes clean accessible roles. Angular Material renders wrapper elements that make naive role queries ambiguous. Svelte and Vue vary enormously depending on whether the team uses a component library at all. So a single instruction like "prefer role queries" produces good tests in one repo and brittle ones in the next.</p>
-    <p>An id sidesteps all of it. The agent does not have to reason about how a component library renders, whether the accessible name includes the icon's alt text, or which wrapper swallowed the role — it selects the id and moves on. That predictability matters more when a machine is writing the locator than when a human is, because the human would have noticed the ambiguity and the agent will not.</p>
+    <p>An id sidesteps all of it. The agent does not have to reason about how a component library renders, whether the accessible name includes the icon's alt text, or which wrapper swallowed the role. It selects the id and moves on. That predictability matters more when a machine is writing the locator than when a human is, because the human would have noticed the ambiguity and the agent will not.</p>
     <p>The trade is that someone has to add the ids. In practice that lands in the same pull request as the feature, and it is a much smaller ongoing cost than maintaining locators that break whenever the markup shifts.</p>
 
     <div class="takeaway">
-      <p><strong>The shift in what QA work is.</strong> Writing the hundredth page object by hand was never the valuable part. Deciding what makes a test durable, encoding that decision, and enforcing it automatically — that is the part that scales, and it is the part an agent cannot do for you because it requires knowing your system.</p>
+      <p><strong>The shift in what QA work is.</strong> Writing the hundredth page object by hand was never the valuable part. Deciding what makes a test durable, encoding that decision, and enforcing it automatically: that is the part that scales, and it is the part an agent cannot do for you because it requires knowing your system.</p>
     </div>
 
     <h2>Where agents are genuinely good, and where they are not</h2>
     <p>Worth being specific, because the hype is not.</p>
     <p><strong>Good:</strong> generating test-case permutations from a requirement once you have defined the boundaries; producing realistic test data; converting a manual test script into a first-draft spec; triaging a flaky failure when you hand it the trace and the diff.</p>
-    <p><strong>Not good:</strong> deciding what is worth testing. An agent will happily generate two hundred tests for a form, and the judgement about which eight of those matter — which failures would actually reach a user, which are load-bearing for the business — is still yours. It has no model of what your users do or what your incidents cost.</p>
+    <p><strong>Not good:</strong> deciding what is worth testing. An agent will happily generate two hundred tests for a form, and the judgement about which eight of those matter (which failures would reach a user, which ones the business depends on) is still yours. It has no model of what your users do or what your incidents cost.</p>
     <p>The useful framing is that the agent removes the typing, not the thinking. That is a large win on a suite of any size, and it is not the same as the suite writing itself.</p>
 
     <div class="article-cta">
       <p>I build test automation that runs on every release, not once a quarter. Open to remote work worldwide.</p>
-      <a href="../index.html#contact" class="btn btn-primary">Get in touch</a>
+      <a href="../#contact" class="btn btn-primary">Get in touch</a>
     </div>
   </article>
 </main>
