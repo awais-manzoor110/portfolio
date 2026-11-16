@@ -6,16 +6,10 @@
   /* ---------- Theme toggle ---------- */
   const root = document.documentElement;
   const themeToggle = document.getElementById("themeToggle");
-  const savedTheme = localStorage.getItem("theme");
-  if (savedTheme) root.setAttribute("data-theme", savedTheme);
-  else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
-    root.setAttribute("data-theme", "light");
-  }
   themeToggle.addEventListener("click", () => {
-    const isLight = root.getAttribute("data-theme") === "light";
-    const next = isLight ? "dark" : "light";
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
-    localStorage.setItem("theme", next);
+    try { localStorage.setItem("theme", next); } catch {}
   });
 
   /* ---------- Mobile nav ---------- */
@@ -34,16 +28,15 @@
   /* ---------- Show nav brand once the hero photo scrolls out of view ---------- */
   const siteHeader = document.querySelector(".site-header");
   const heroAvatar = document.querySelector(".hero .avatar-ring");
-  const brandLink = document.querySelector(".brand");
   // href="#top" targets the sticky header itself, which the browser treats as
   // already in view (it's pinned at the viewport top regardless of scroll),
   // so the native anchor jump silently no-ops once you're scrolled down.
-  if (brandLink) {
-    brandLink.addEventListener("click", (e) => {
+  document.querySelectorAll(".brand, .footer-top").forEach((link) =>
+    link.addEventListener("click", (e) => {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  }
+    }),
+  );
   if (siteHeader && heroAvatar) {
     const brandObserver = new IntersectionObserver(
       ([entry]) => {
@@ -73,60 +66,33 @@
   );
   sections.forEach((s) => navObserver.observe(s));
 
-  /* ---------- Scroll reveal ---------- */
-  const revealEls = document.querySelectorAll(".reveal");
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 },
-  );
-  revealEls.forEach((el) => revealObserver.observe(el));
-
-  /* ---------- Animated stat counters ---------- */
-  const stats = document.querySelectorAll(".stat-num");
-  const statObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
+  /* ---------- Before/after bars grow once, when they come into view ---------- */
+  const impact = document.querySelector(".impact");
+  if (impact && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    impact.classList.add("is-pending");
+    new IntersectionObserver(
+      ([entry], observer) => {
         if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const target = parseFloat(el.dataset.count);
-        const suffix = el.dataset.suffix || "";
-        const isDecimal = String(target).includes(".");
-        const duration = 1400;
-        const start = performance.now();
-        function tick(now) {
-          const p = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - p, 3);
-          const val = target * eased;
-          el.textContent =
-            (isDecimal ? val.toFixed(1) : Math.round(val)) + suffix;
-          if (p < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-        statObserver.unobserve(el);
-      });
-    },
-    { threshold: 0.5 },
-  );
-  stats.forEach((el) => statObserver.observe(el));
+        impact.classList.remove("is-pending");
+        observer.disconnect();
+      },
+      { threshold: 0.5 },
+    ).observe(impact);
+  }
 
-  /* ---------- Skills tabs ---------- */
-  const tabBtns = document.querySelectorAll(".tab-btn");
-  const tabPanels = document.querySelectorAll(".tab-panel");
-  tabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      tabBtns.forEach((b) => b.classList.remove("active"));
-      tabPanels.forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
-    });
+  /* ---------- Local time in Pakistan (the markup falls back to "UTC+5") ---------- */
+  const timeEls = document.querySelectorAll(".js-local-time");
+  const pkTime = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Karachi",
+    hour: "numeric",
+    minute: "2-digit",
   });
+  function tickTime() {
+    const now = pkTime.format(new Date()) + " PKT";
+    timeEls.forEach((el) => (el.textContent = now));
+  }
+  tickTime();
+  setInterval(tickTime, 30000);
 
   /* ---------- Testimonial carousel ---------- */
   const track = document.getElementById("carouselTrack");
@@ -379,14 +345,15 @@
     })
       .then((res) => {
         if (!res.ok) throw new Error("Form submission failed: " + res.status);
-        modalStatus.textContent = "Message sent — I'll get back to you soon.";
+        modalStatus.textContent =
+          "✓ hears about your project: passed. I'll reply within one business day.";
         modalStatus.className = "modal-status ok";
         contactForm.reset();
         setTimeout(closeModal, 1800);
       })
       .catch(() => {
         modalStatus.textContent =
-          "Something went wrong — please email me directly instead.";
+          "Something went wrong. Please email me directly instead.";
         modalStatus.className = "modal-status err";
       })
       .finally(() => {
@@ -394,79 +361,4 @@
       });
   });
 
-  /* ---------- Cursor glow ---------- */
-  const glow = document.querySelector(".cursor-glow");
-  window.addEventListener(
-    "pointermove",
-    (e) => {
-      glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%,-50%)`;
-    },
-    { passive: true },
-  );
-
-  /* ---------- Terminal typing effect ---------- */
-  const terminalBody = document.getElementById("terminalBody");
-  const lines = [
-    {
-      text: "$ playwright test --project=chromium --grep @regression",
-      cls: "",
-    },
-    { text: "Running 612 tests using 12 workers", cls: "dim" },
-    { text: "", cls: "" },
-    { text: "  612 passed  (8m 52s)", cls: "ok" },
-    { text: "", cls: "" },
-    { text: '$ echo "release testing: 2h -> 10min"', cls: "" },
-    { text: "release testing: 2h -> 10min", cls: "dim" },
-    { text: "", cls: "" },
-    { text: "$ claude run authoring-skill --spec checkout.spec", cls: "" },
-    { text: "✓ page-object template matched", cls: "ok" },
-    { text: "✓ locator conventions applied", cls: "ok" },
-    { text: "✓ 12/12 quality invariants passed", cls: "ok" },
-  ];
-
-  function typeTerminal() {
-    terminalBody.textContent = "";
-    let li = 0,
-      ci = 0;
-    const cursor = document.createElement("span");
-    cursor.className = "cursor";
-
-    function typeChar() {
-      if (li >= lines.length) {
-        terminalBody.appendChild(cursor);
-        return;
-      }
-      const line = lines[li];
-      if (ci === 0) {
-        const lineEl = document.createElement("div");
-        if (line.cls) lineEl.className = line.cls;
-        lineEl.dataset.idx = li;
-        terminalBody.appendChild(lineEl);
-      }
-      const lineEl = terminalBody.querySelector(`div[data-idx="${li}"]`);
-      if (ci < line.text.length) {
-        lineEl.textContent = line.text.slice(0, ci + 1);
-        ci++;
-        setTimeout(typeChar, line.text.startsWith("$") ? 26 : 10);
-      } else {
-        li++;
-        ci = 0;
-        setTimeout(typeChar, line.text === "" ? 60 : 220);
-      }
-    }
-    typeChar();
-  }
-
-  const terminalObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          typeTerminal();
-          terminalObserver.disconnect();
-        }
-      });
-    },
-    { threshold: 0.3 },
-  );
-  terminalObserver.observe(document.querySelector(".hero-terminal"));
 })();
