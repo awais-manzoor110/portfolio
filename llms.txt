@@ -85,9 +85,9 @@ produced by CNN models trained on 100,000+ images.
 
 ## Articles
 
-- [How I cut release regression testing from 2 hours to 10 minutes](https://awais-manzoor-qa.netlify.app/articles/cutting-release-regression-from-2-hours-to-10-minutes.html)
-- [12 test-quality invariants that stop flaky tests before they are written](https://awais-manzoor-qa.netlify.app/articles/test-quality-invariants-that-stop-flaky-tests.html)
-- [Teaching AI coding agents to write Playwright tests in your house style](https://awais-manzoor-qa.netlify.app/articles/teaching-ai-agents-to-write-playwright-tests.html)
+- [How I cut release regression testing from 2 hours to 10 minutes](https://awais-manzoor-qa.netlify.app/articles/cutting-release-regression-from-2-hours-to-10-minutes)
+- [12 test-quality invariants that stop flaky tests before they are written](https://awais-manzoor-qa.netlify.app/articles/test-quality-invariants-that-stop-flaky-tests)
+- [Teaching AI coding agents to write Playwright tests in your house style](https://awais-manzoor-qa.netlify.app/articles/teaching-ai-agents-to-write-playwright-tests)
 
 ## Links
 
