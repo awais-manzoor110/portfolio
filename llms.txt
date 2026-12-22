@@ -73,10 +73,10 @@ produced by CNN models trained on 100,000+ images.
 ## Projects
 
 - [TMDB](https://github.com/awais-manzoor110/TMDB): Playwright + TypeScript UI suite
-  for The Movie Database, page objects and fixtures, 5-shard GitHub Actions CI.
+  for The Movie Database, page objects and fixtures, 6-shard GitHub Actions CI.
 - [Playwright-Tests-TypeScript](https://github.com/awais-manzoor110/Playwright-Tests-TypeScript):
   UI and API tests against demoqa.com, with Book Store API flows using Faker data.
-- [Playwirght_E2E_flow](https://github.com/awais-manzoor110/Playwirght_E2E_flow): a full
+- [Playwright_E2E_flow](https://github.com/awais-manzoor110/Playwright_E2E_flow): a full
   purchase flow on the Demoblaze store in Playwright with the Page Object Model.
 - [OpenWeatherMap](https://github.com/awais-manzoor110/OpenWeatherMap): Selenium + Pytest
   checks for OpenWeatherMap search, alerts and forecasts, with Allure reporting.
