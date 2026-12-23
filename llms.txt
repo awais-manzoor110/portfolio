@@ -67,8 +67,9 @@ produced by CNN models trained on 100,000+ images.
 
 - [Playwright Dialect](https://github.com/awais-manzoor110/playwright-dialect): a zero-dependency
   authoring kit that teaches AI coding agents to write Playwright tests in a
-  project's own house style, enforcing 12 test-quality invariants via a
-  pre-write hook. MIT licensed.
+  project's own house style. It checks 22 test-quality rules, then breaks the
+  app under each test to prove that the test can fail. Installs with one command:
+  `npx github:awais-manzoor110/playwright-dialect`. MIT licensed.
 
 ## Projects
 

@@ -202,7 +202,7 @@
           <div class="bar after"><span>After</span><span class="bar-track" aria-hidden="true"><i style="--w:25%"></i></span><b>6h</b></div>
         </figure>
       </div>
-      <p class="impact-note"><b>12 rules:</b> the test-quality checks my open-source kit runs before an AI agent's test is saved. <a href="#dialect">See the kit ↓</a></p>
+      <p class="impact-note"><b>22 rules:</b> the test-quality checks my open-source kit runs on an AI agent's tests. Then it breaks the app to see whether they notice. <a href="#dialect">See the kit ↓</a></p>
     </div>
   </section>
 
@@ -242,7 +242,7 @@
       </li>
       <li class="service">
         <h3>AI-assisted test authoring</h3>
-        <p>Claude, Copilot or ChatGPT set up to write tests in your house style, with checks that block flaky patterns before they land.</p>
+        <p>Claude, Copilot or ChatGPT set up to write tests in your house style, with checks that block flaky patterns and proof that each test can fail.</p>
         <p class="service-tools">Claude Code · Playwright Dialect</p>
       </li>
     </ul>
@@ -294,11 +294,13 @@
       <div class="featured-copy">
         <p class="eyebrow">Open source</p>
         <h2>Playwright Dialect</h2>
-        <p class="featured-tagline">A zero-dependency kit that makes AI coding agents write Playwright tests the way your project already writes them.</p>
+        <p class="featured-tagline">A zero-dependency kit that makes AI coding agents write Playwright tests the way your project does, then proves those tests catch real bugs.</p>
         <ul class="featured-list">
-          <li>Reads a project's naming, fixtures, hooks and locator strategy, and teaches Claude Code to follow them.</li>
-          <li>Checks 12 test-quality rules with a code tokenizer: no XPath or positional selectors, no hard waits, one job per page-object method. A pre-write hook blocks any test that breaks them before the file is saved.</li>
-          <li>Cross-framework locator adapters for React, Vue, Angular and Svelte, plus a self-testing CI suite covering both JavaScript and TypeScript output.</li>
+          <li>Reads a project's naming, fixtures, hooks and locator strategy, so new tests look like the ones already there.</li>
+          <li>Splits the work: one agent plans, your session writes, and a separate agent judges the tests. Nothing is committed before you review it.</li>
+          <li>Breaks the app on purpose, for example by reporting "saved" while nothing is saved. A test that stays green is rejected.</li>
+          <li>Checks 22 test-quality rules with a code tokenizer, from XPath and hard waits to assertions that check nothing. In Claude Code, a pre-write hook blocks serious violations before the file is saved.</li>
+          <li>Installs with one command and adds nothing to your repository. Writes JavaScript or TypeScript, with locator guides for React, Vue, Angular and Svelte.</li>
         </ul>
         <div class="featured-actions">
           <a href="https://github.com/awais-manzoor110/playwright-dialect" target="_blank" rel="noopener" class="btn btn-primary">
@@ -310,17 +312,19 @@
       <div class="featured-visual" aria-hidden="true">
         <div class="mini-terminal">
           <div class="term-bar"><span></span><span></span><span></span><em>zsh</em></div>
-<pre><span class="t-dim">$</span> node playwright-dialect/init.js .
+<pre><span class="t-dim">$</span> npx github:awais-manzoor110/playwright-dialect
 
-  <span class="t-dim">Mode:</span>      local
-  <span class="t-dim">Language:</span>  auto-detected (TypeScript)
+  <span class="t-ok">✓</span> Read the project
+  <span class="t-ok">✓</span> Wired the hook
 
-  <span class="t-ok">✓</span> scanned 612 test files
-  <span class="t-ok">✓</span> extracted locator strategy
-  <span class="t-ok">✓</span> extracted fixture conventions
-  <span class="t-ok">✓</span> 12 invariants wired to pre-write hook
+<span class="t-dim">$</span> node checks/verify-flow.js placeOrder.spec.js
 
-  <span class="t-hl">→ .claude/playwright-conventions.md</span></pre>
+  <span class="t-dim">breaking the app under each test…</span>
+
+  <span class="t-bad">[rejected]</span> nothing is checked
+  <span class="t-bad">[rejected]</span> only the message is checked
+  <span class="t-ok">[accepted]</span> the order is still there
+             after a reload</pre>
         </div>
       </div>
     </div>
@@ -455,10 +459,10 @@
           <span class="pc-arrow" aria-hidden="true">↗</span>
         </div>
         <h3>playwright-dialect</h3>
-        <p>Teaches AI coding agents to write Playwright tests in a project's existing style. A pre-write hook rejects any test that breaks one of 12 quality rules.</p>
+        <p>Teaches AI coding agents to write Playwright tests in a project's existing style. Then it breaks the app under each test and rejects the ones that stay green.</p>
         <p class="pc-stack">Playwright / Claude Code / Node.js</p>
         <ul class="pc-stats">
-          <li><b>12</b><span>quality rules</span></li>
+          <li><b>22</b><span>quality rules</span></li>
           <li><b>4</b><span>UI frameworks</span></li>
           <li><b>0</b><span>dependencies</span></li>
         </ul>
@@ -869,7 +873,7 @@
       </details>
       <details class="faq-item">
         <summary>Does he work with AI-assisted or agentic testing?</summary>
-        <div class="faq-answer"><p>Yes. He built Playwright Dialect, an open-source, zero-dependency authoring kit that teaches AI coding agents to write Playwright tests in a project&#x27;s own house style, enforcing 12 test-quality invariants through a pre-write hook. He uses Claude, ChatGPT and GitHub Copilot daily for test-case generation, test-data generation and flaky-test triage.</p></div>
+        <div class="faq-answer"><p>Yes. He built Playwright Dialect, an open-source, zero-dependency authoring kit that teaches AI coding agents to write Playwright tests in a project&#x27;s own house style. It checks 22 test-quality rules, then breaks the app under each test to prove that the test can fail. He uses Claude, ChatGPT and GitHub Copilot daily for test-case generation, test-data generation and flaky-test triage.</p></div>
       </details>
       <details class="faq-item">
         <summary>How do you get in touch?</summary>
@@ -981,7 +985,7 @@
     "width": 1200,
     "height": 630
    },
-   "dateModified": "2026-11-16"
+   "dateModified": "2026-12-23"
   },
   {
    "@type": "Person",
@@ -1127,7 +1131,7 @@
      "itemOffered": {
       "@type": "Service",
       "name": "AI-assisted test authoring",
-      "description": "Claude Code, GitHub Copilot or ChatGPT set up to write tests in a project's house style, with checks that block flaky patterns."
+      "description": "Claude Code, GitHub Copilot or ChatGPT set up to write tests in a project's house style, with checks that block flaky patterns and proof that each test can fail."
      }
     }
    ]
@@ -1176,7 +1180,7 @@
      "name": "Does he work with AI-assisted or agentic testing?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. He built Playwright Dialect, an open-source, zero-dependency authoring kit that teaches AI coding agents to write Playwright tests in a project's own house style, enforcing 12 test-quality invariants through a pre-write hook. He uses Claude, ChatGPT and GitHub Copilot daily for test-case generation, test-data generation and flaky-test triage."
+      "text": "Yes. He built Playwright Dialect, an open-source, zero-dependency authoring kit that teaches AI coding agents to write Playwright tests in a project's own house style. It checks 22 test-quality rules, then breaks the app under each test to prove that the test can fail. He uses Claude, ChatGPT and GitHub Copilot daily for test-case generation, test-data generation and flaky-test triage."
      }
     },
     {
