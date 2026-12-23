@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>12 test-quality invariants that stop flaky Playwright tests before they are written | Rana Awais Manzoor</title>
-<meta name="description" content="Flakiness is authored, not discovered. These are the twelve rules I enforce at write time, covering locators, waiting, isolation and structure, and how to make breaking them inconvenient.">
+<meta name="description" content="Flakiness is authored, not discovered. These are the twelve rules I hold every test to, covering locators, waiting, isolation and structure, and how to make breaking them inconvenient.">
 <meta name="author" content="Rana Awais Manzoor">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://awais-manzoor-qa.netlify.app/articles/test-quality-invariants-that-stop-flaky-tests">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Rana Awais Manzoor">
 <meta property="og:title" content="12 test-quality invariants that stop flaky tests before they are written">
-<meta property="og:description" content="Flakiness is authored, not discovered. These are the twelve rules I enforce at write time, covering locators, waiting, isolation and structure, and how to make breaking them inconvenient.">
+<meta property="og:description" content="Flakiness is authored, not discovered. These are the twelve rules I hold every test to, covering locators, waiting, isolation and structure, and how to make breaking them inconvenient.">
 <meta property="og:url" content="https://awais-manzoor-qa.netlify.app/articles/test-quality-invariants-that-stop-flaky-tests">
 <meta property="og:image" content="https://awais-manzoor-qa.netlify.app/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="article:published_time" content="2026-09-04">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="12 test-quality invariants that stop flaky tests before they are written">
-<meta name="twitter:description" content="Flakiness is authored, not discovered. These are the twelve rules I enforce at write time, covering locators, waiting, isolation and structure, and how to make breaking them inconvenient.">
+<meta name="twitter:description" content="Flakiness is authored, not discovered. These are the twelve rules I hold every test to, covering locators, waiting, isolation and structure, and how to make breaking them inconvenient.">
 <meta name="twitter:image" content="https://awais-manzoor-qa.netlify.app/assets/og-cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,12 +42,12 @@
    "@type": "BlogPosting",
    "@id": "https://awais-manzoor-qa.netlify.app/articles/test-quality-invariants-that-stop-flaky-tests#article",
    "headline": "12 test-quality invariants that stop flaky tests before they are written",
-   "description": "Flakiness is authored, not discovered. These are the twelve rules I enforce at write time, covering locators, waiting, isolation and structure, and how to make breaking them inconvenient.",
+   "description": "Flakiness is authored, not discovered. These are the twelve rules I hold every test to, covering locators, waiting, isolation and structure, and how to make breaking them inconvenient.",
    "url": "https://awais-manzoor-qa.netlify.app/articles/test-quality-invariants-that-stop-flaky-tests",
    "datePublished": "2026-09-04",
-   "dateModified": "2026-09-04",
+   "dateModified": "2026-12-23",
    "inLanguage": "en",
-   "wordCount": 1350,
+   "wordCount": 1450,
    "image": "https://awais-manzoor-qa.netlify.app/assets/og-cover.jpg",
    "author": {
     "@type": "Person",
@@ -118,9 +118,10 @@
       <span class="sep">·</span><span>Rana Awais Manzoor</span>
     </div>
     <h1>12 test-quality invariants that stop flaky tests before they are written</h1>
-    <p class="article-standfirst">Flakiness is authored, not discovered. These are the twelve rules I enforce at write time, covering locators, waiting, isolation and structure, and how to make breaking them inconvenient.</p>
+    <p class="article-standfirst">Flakiness is authored, not discovered. These are the twelve rules I hold every test to, covering locators, waiting, isolation and structure, and how to make breaking them inconvenient.</p>
     <p>Most teams treat flaky tests as a maintenance problem: the suite goes red, someone investigates, someone adds a retry. That loop never ends, because the flakiness was written into the test on the day it was authored.</p>
-    <p>The alternative is to make the bad version hard to write. While building <a href="https://github.com/awais-manzoor110/playwright-dialect" target="_blank" rel="noopener">Playwright Dialect</a>, an authoring kit for AI coding agents, I had to write down what "a test that will not go flaky" actually means, precisely enough that a pre-write hook could check it. These are the twelve rules that came out of it. They are enforced before the file is written, not flagged afterwards in review.</p>
+    <p>The alternative is to make the bad version hard to write. While building <a href="https://github.com/awais-manzoor110/playwright-dialect" target="_blank" rel="noopener">Playwright Dialect</a>, an authoring kit for AI coding agents, I had to write down what "a test that will not go flaky" actually means, precisely enough to check it. These are the twelve rules that came out of it. A hook can refuse whatever shows in the code, such as XPath or a fixed sleep, before the file is written. The rest, such as passing in any order, only shows when you run the suite.</p>
+    <p><em>Updated 2026-12-23: rule 10 now puts assertions in page objects, as the kit does. It used to say the opposite. The section on tests that can fail is new.</em></p>
 
     <h2>Locator rules</h2>
 
@@ -176,17 +177,18 @@ await (await download).saveAs('/tmp/report.pdf');</code></pre>
 
     <h2>Structure rules</h2>
 
-    <h3>10. Page objects expose actions, not assertions</h3>
-    <p>When a page object asserts, the failure message points at the page object rather than at the test, and two tests that need slightly different assertions end up with two nearly identical methods. Page objects should return state; tests should judge it.</p>
-    <pre><code>// rejected — the page object decides what "correct" means
-async verifyTotal(expected) {
-  expect(await this.total.textContent()).toBe(expected);
-}
+    <h3>10. Page objects own the assertions, tests supply the values</h3>
+    <p>When every test calls <code>expect</code> on its own locator, the selector ends up in dozens of files and the same check gets written five slightly different ways. Put the check in the page object, once, under a name that says what it promises. The test still decides what is correct, because it passes the expected value in.</p>
+    <pre><code>// rejected — the test reaches into the page
+await expect(page.locator('#order-total')).toHaveText('$42.00');
 
-// accepted — the page object exposes state
-get total() { return this.page.locator('#order-total'); }
-// ...and the test decides
-await expect(checkout.total).toHaveText('$42.00');</code></pre>
+// accepted — the page object knows how to check it
+async expectTotal(expected: string) {
+  await expect(this.page.locator('#order-total')).toHaveText(expected);
+}
+// ...and the test says what it should be
+await checkoutPage.expectTotal('$42.00');</code></pre>
+    <p>Two details matter. Await a web-first assertion, because reading the text once and comparing it does not wait for the page. And keep an assertion method to asserting: one that also clicks something is two methods.</p>
 
     <h3>11. One purpose per page-object method</h3>
     <p>A method called <code>loginAndNavigateToDashboardAndOpenSettings</code> cannot be reused, and when it fails you do not know which third of it broke. Methods should do one thing named after that thing.</p>
@@ -195,15 +197,29 @@ await expect(checkout.total).toHaveText('$42.00');</code></pre>
     <p>A test that asserts eight unrelated things is eight tests wearing a trenchcoat. It fails on the first one and hides the rest, and its name cannot describe what broke. If the name needs "and" in it, split it.</p>
 
     <div class="takeaway">
-      <p><strong>Why enforce at write time.</strong> Code review catches these inconsistently, because reviewers are looking at behaviour, not at durability, and because a test that passes today looks fine. A pre-write hook catches every instance, has no bad days, and refuses the output before it ever reaches the branch. That last part matters most for AI-generated tests.</p>
+      <p><strong>Why enforce at write time.</strong> Code review catches these inconsistently, because reviewers are looking at behaviour, not at durability, and because a test that passes today looks fine. A pre-write hook applies the same rules every time, has no bad days, and refuses the output before it ever reaches the branch. That last part matters most for AI-generated tests.</p>
     </div>
+
+    <h2>A stable test can still be useless</h2>
+    <p>These rules make a test stable. They do not make it notice anything. A test that clicks "Place order" and checks only for the "Order placed" message will never be flaky, and it stays green when the order was never saved.</p>
+    <p>So a test also has to prove that it can fail. The kit does that with a script. It runs the test five times on the healthy app, then fakes a bug in the browser while the test runs:</p>
+    <ul>
+      <li>the save fails with a server error</li>
+      <li>the app answers that it saved, but nothing was saved</li>
+    </ul>
+    <p>A test that stays green is rejected. The one that survives looks where the result is kept:</p>
+    <pre><code>await ordersPage.place(name);
+await ordersPage.expectPlaced();
+await ordersPage.reload();
+await ordersPage.expectListed(name); // red if the order was never saved</code></pre>
+    <p>You can do the same by hand: answer the save with <code>page.route</code> and see whether your test notices. Use a test environment either way, because the healthy runs save real records.</p>
 
     <h2>Making the rules enforceable</h2>
     <p>Rules only help if breaking them is inconvenient. Three levels, cheapest first:</p>
     <ul>
       <li><strong>Lint rules.</strong> <code>eslint-plugin-playwright</code> covers several of these: no conditional expects, no forced timeouts, no useless awaits. This is the cheapest starting point and you should turn it on today.</li>
       <li><strong>A pre-commit hook.</strong> Catches violations before they reach CI, so the feedback arrives while the author still has context.</li>
-      <li><strong>A pre-write hook.</strong> Relevant when an AI agent is generating the test: the file is checked against the invariants before it is written to disk, so a violating test is never created in the first place.</li>
+      <li><strong>A pre-write hook.</strong> Relevant when an AI agent is generating the test: the file is checked before it is written to disk, so a test that breaks a rule the hook can see is never created. The kit started with 12 automatic checks and now has 22, including assertions that check nothing.</li>
     </ul>
     <p>That last one only became necessary once agents were writing most of the first drafts. An agent will happily produce a technically working test full of XPath and sleeps, because that pattern is extremely common in its training data. The invariants are how you tell it what your codebase considers correct.</p>
 
