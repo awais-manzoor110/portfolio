@@ -45,9 +45,9 @@
    "description": "Agents produce technically working Playwright tests full of XPath and sleeps, because that is the average of their training data. Templates, extracted conventions and a pre-write hook fix it.",
    "url": "https://awais-manzoor-qa.netlify.app/articles/teaching-ai-agents-to-write-playwright-tests",
    "datePublished": "2026-09-04",
-   "dateModified": "2026-09-04",
+   "dateModified": "2026-12-23",
    "inLanguage": "en",
-   "wordCount": 1300,
+   "wordCount": 1350,
    "image": "https://awais-manzoor-qa.netlify.app/assets/og-cover.jpg",
    "author": {
     "@type": "Person",
@@ -119,8 +119,9 @@
     </div>
     <h1>Teaching AI coding agents to write Playwright tests in your house style</h1>
     <p class="article-standfirst">Agents produce technically working Playwright tests full of XPath and sleeps, because that is the average of their training data. Templates, extracted conventions and a pre-write hook fix it.</p>
-    <p>Ask any capable coding agent to write a Playwright test and you will get something that works. You will also get XPath selectors, a couple of fixed sleeps, assertions buried inside a page object, and a naming convention that belongs to somebody else's repository. It works, and it does not belong in your codebase.</p>
+    <p>Ask any capable coding agent to write a Playwright test and you will get something that works. You will also get XPath selectors, a couple of fixed sleeps, raw assertions scattered through the test, and a naming convention that belongs to somebody else's repository. It works, and it does not belong in your codebase.</p>
     <p>This is not a model problem. It is a context problem. The agent has seen millions of Playwright tests and is reproducing the average of them. Your house style is not the average, and nothing in the prompt told it what your house style is.</p>
+    <p><em>Updated 2026-12-23: the template and the hook example now keep assertions in page objects. They used to say the opposite. The section on proving that a test can fail is new.</em></p>
 
     <h2>Why "follow our conventions" does not work</h2>
     <p>The obvious fix is to put the conventions in the prompt. It helps, and it degrades quickly. Prose instructions compete with everything else in the context window, they get summarised away in long sessions, and they are unenforceable. The agent decides whether it complied, and it usually believes it did.</p>
@@ -133,16 +134,17 @@
     <pre><code># .claude/templates/page-object.md
 Every page object:
 - constructor takes `page: Page` only
-- exposes locators as getters, never resolved handles
+- keeps locators private, never stores resolved handles
 - selects by id; if the element has no id, add one to the app first
 - exposes actions as verbs: `submit()`, `openFilters()`
-- contains zero assertions
+- holds the assertions: `expectSaved()`, one awaited check each
 - one purpose per method
 
 class {PageName} {
   constructor(private page: Page) {}
-  get {element}() { return this.page.locator('#{element-id}'); }
+  private {element}() { return this.page.locator('#{element-id}'); }
   async {action}() { /* single purpose */ }
+  async expect{State}() { await expect(this.{element}()).toBeVisible(); }
 }</code></pre>
 
     <h3>2. Extract conventions from the repo, do not restate them</h3>
@@ -156,20 +158,19 @@ class {PageName} {
     <p>Then hand the agent the <em>observed</em> convention rather than an aspirational one. If your ids are named <code>invoice-approve-btn</code>, new ones should look like that too. An agent inventing its own naming scheme is how a codebase ends up with four conventions.</p>
 
     <h3>3. Check the output before it is written</h3>
-    <p>This is the part that changes the outcome most, and it is the part most setups skip. A pre-write hook inspects the generated file and rejects it if it violates the rules: XPath selectors, fixed sleeps, assertions inside a page object, positional locators. The agent gets the rejection and the reason, and rewrites.</p>
+    <p>This is the part that changes the outcome most, and it is the part most setups skip. A pre-write hook inspects the generated file and rejects it if it violates the rules: XPath selectors, fixed sleeps, positional locators, assertions written straight into the test. The agent gets the rejection and the reason, and rewrites.</p>
     <pre><code>// simplified pre-write check
 const VIOLATIONS = [
   [/page\.locator\(['"`]\/\//, 'XPath selector — add an id to the element and select on it'],
   [/waitForTimeout\(/,           'fixed sleep — use a web-first assertion'],
   [/\.(first|last|nth)\(/,       'positional locator — narrow the query instead'],
-  [/expect\(/,                    'assertion inside a page object — assert in the test'],
+  [/expect\(/,                    'assertion in a test — move it into a page object', 'spec only'],
 ];
 
 export function checkBeforeWrite(path, source) {
   const isPageObject = path.includes('/pages/');
   return VIOLATIONS
-    .filter(([re]) => re.test(source))
-    .filter(([re, msg]) => !msg.includes('page object') || isPageObject)
+    .filter(([re, , specOnly]) => re.test(source) && !(specOnly && isPageObject))
     .map(([, msg]) => msg);
 }</code></pre>
     <p>The difference between a lint rule and a pre-write hook is when the feedback lands. A lint failure in CI arrives after the agent has finished, the branch exists, and you have context-switched. A pre-write rejection arrives while the agent is still holding the whole task in context, and it fixes it itself.</p>
@@ -178,6 +179,19 @@ export function checkBeforeWrite(path, source) {
     <p>Role and label queries are framework-sensitive in a way that is easy to underestimate. React with a design system usually exposes clean accessible roles. Angular Material renders wrapper elements that make naive role queries ambiguous. Svelte and Vue vary enormously depending on whether the team uses a component library at all. So a single instruction like "prefer role queries" produces good tests in one repo and brittle ones in the next.</p>
     <p>An id sidesteps all of it. The agent does not have to reason about how a component library renders, whether the accessible name includes the icon's alt text, or which wrapper swallowed the role. It selects the id and moves on. That predictability matters more when a machine is writing the locator than when a human is, because the human would have noticed the ambiguity and the agent will not.</p>
     <p>The trade is that someone has to add the ids. In practice that lands in the same pull request as the feature, and it is a much smaller ongoing cost than maintaining locators that break whenever the markup shifts.</p>
+
+    <h2>What rules cannot tell you</h2>
+    <p>A rule reads how a test is written. It cannot tell whether the test would notice a bug. An agent can follow every convention you have and still hand you a test that clicks "Place order", sees "Order placed" and passes, even when the order was never saved.</p>
+    <p>I put all of this into an open-source kit, <a href="https://github.com/awais-manzoor110/playwright-dialect" target="_blank" rel="noopener">Playwright Dialect</a>. It reads the conventions from your repo, checks tests against 22 rules, and then tests the tests. The work is split so that nobody judges their own:</p>
+    <ul>
+      <li><strong>A planner agent</strong> reads the app and writes down what must be true.</li>
+      <li><strong>Your session</strong> writes one test per scenario, in your style.</li>
+      <li><strong>A separate verifier agent</strong> runs a script that fakes bugs while each test runs. The save fails, or the app says it saved and did not. A test that stays green is rejected.</li>
+      <li><strong>You</strong> review the result. The agents are told never to commit before that.</li>
+    </ul>
+    <p>It installs with one command and adds nothing to your repository:</p>
+    <pre><code>npx github:awais-manzoor110/playwright-dialect</code></pre>
+    <p>Point it at a test environment, never at production: it runs each test many times and saves real records. So far I have only run the full flow in Claude Code.</p>
 
     <div class="takeaway">
       <p><strong>The shift in what QA work is.</strong> Writing the hundredth page object by hand was never the valuable part. Deciding what makes a test durable, encoding that decision, and enforcing it automatically: that is the part that scales, and it is the part an agent cannot do for you because it requires knowing your system.</p>
