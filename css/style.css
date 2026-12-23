@@ -457,7 +457,7 @@ ul, ol{ margin:0; padding:0; list-style:none; }
   content:""; position:absolute; inset:0; pointer-events:none;
   background: radial-gradient(600px 300px at 85% 0%, rgba(198,242,94,.12), transparent 70%);
 }
-.featured-card > *{ position:relative; }
+.featured-card > *{ position:relative; min-width:0; }
 .featured-card .eyebrow{ color: var(--lime); }
 .featured-card h2{
   font-family: var(--display); font-weight:500; font-size: clamp(2.2rem, 4vw, 3.2rem);
@@ -483,6 +483,7 @@ ul, ol{ margin:0; padding:0; list-style:none; }
   font-family: var(--mono); font-size:.8rem; line-height:1.75; color: var(--term-text);
 }
 .t-ok{ color: var(--term-pass); }
+.t-bad{ color: var(--term-fail); }
 .t-dim{ color: var(--term-dim); }
 .t-hl{ color: var(--lime); }
 
